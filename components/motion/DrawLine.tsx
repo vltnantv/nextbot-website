@@ -7,7 +7,7 @@ import { useMounted } from './useMounted'
 
 /**
  * Line that draws itself with pathLength 0→1 in 1.2 s when it comes into view (MOTION.md).
- * Horizontal by default (steps); `arrow` adds a head for connections like Сайт → CORE → ECHO.
+ * Horizontal by default (steps); `arrow` adds a head for connections like Сайт → Тефтер → Звезди.
  * Server / no JS / reduced motion: the line is simply there.
  */
 export function DrawLine({ className, arrow = false, delay = 0 }: { className?: string; arrow?: boolean; delay?: number }) {

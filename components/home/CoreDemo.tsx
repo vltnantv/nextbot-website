@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-// REBUILD-PLAN.md §4.3 „Таб CORE“: a working mini CORE board with made-up data. Status chips cycle,
+// REBUILD-PLAN.md §4.3 „Таб Тефтер“: a working mini Тефтер board with made-up data. Status chips cycle,
 // rows open their history, the owner view shows the whole team. State lives only in memory.
 
 const STATUS = ['Обади се', 'Говорихме', 'Записан', 'Затворен'] as const

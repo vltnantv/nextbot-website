@@ -9,7 +9,7 @@ import { SectionHead } from './parts'
 import { CARD, SECTION, WRAP } from './refresh'
 
 // REBUILD-PLAN.md §4.4 „Сметката“: four sliders and an honest answer - lost profit per month against the
-// CORE + NEO price (from lib/prices.ts). When the numbers are small, it says so.
+// Тефтер + Рецепция price (from lib/prices.ts). When the numbers are small, it says so.
 
 const fmt = (n: number) => Math.round(n).toLocaleString('bg-BG')
 const bundle = PLANS.find((p) => p.id === 'bundle')!

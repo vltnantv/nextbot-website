@@ -5,7 +5,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { EASE } from '@/lib/motion'
 import { ExampleTag } from './ExampleTag'
 
-// CORE signature (copy/UNIQUE.md „Екранът Днес“): a mock of the dashboard with 5 people to call today.
+// Тефтер signature (copy/UNIQUE.md „Екранът Днес“): a mock of the dashboard with 5 people to call today.
 // „Обадих се“ really works: the row turns into „Готово“ and slides away; at the end „Днес сте свободни.“
 // Names and reasons are illustrations (labelled „Пример“); the reasons echo copy/core.md and branshove.md.
 // The list keeps the height of all 5 rows (measured on mount), so removing rows never moves the page below it.
@@ -15,7 +15,7 @@ const PEOPLE = [
   { id: 2, name: 'Иван Г.', reason: 'оглед в събота' },
   { id: 3, name: 'Елена С.', reason: 'каза „ще помисля“' },
   { id: 4, name: 'Георги Д.', reason: 'чака оферта' },
-  { id: 5, name: 'Петя Н.', reason: 'ново запитване от NEO' },
+  { id: 5, name: 'Петя Н.', reason: 'ново запитване от Рецепция' },
 ]
 
 const initials = (name: string) =>

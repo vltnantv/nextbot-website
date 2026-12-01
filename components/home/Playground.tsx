@@ -10,13 +10,13 @@ import { useEchoDemo } from './EchoDemo'
 import type { DemoTab } from './parts'
 import { EYEBROW, H1, H2, SECTION, SHADOW, TAG, TEXT, WRAP } from './refresh'
 
-// REBUILD-PLAN.md §4.3 „Пробвайте сега“: three working demos in tabs - the real NEO (/api/chat), a CORE board
-// and an ECHO reminder. Links with `data-demo-tab` anywhere on the page switch the tab and scroll here.
+// REBUILD-PLAN.md §4.3 „Пробвайте сега“: three working demos in tabs - the real Рецепция (/api/chat), a Тефтер board
+// and an Звезди reminder. Links with `data-demo-tab` anywhere on the page switch the tab and scroll here.
 
 const TABS: { key: DemoTab; label: string }[] = [
-  { key: 'neo', label: 'NEO · асистент' },
-  { key: 'core', label: 'CORE · клиенти' },
-  { key: 'echo', label: 'ECHO · напомняния' },
+  { key: 'neo', label: 'Рецепция · асистент' },
+  { key: 'core', label: 'Тефтер · клиенти' },
+  { key: 'echo', label: 'Звезди · напомняния' },
 ]
 
 // `industry` is the context the real /api/chat uses.
@@ -155,7 +155,7 @@ export function Playground({ initial = 'neo', page = false }: { initial?: DemoTa
           side={
             <>
               <div>
-                <span className={EYEBROW}>NEO</span>
+                <span className={EYEBROW}>Рецепция</span>
                 <h3 className={SIDE_H}>Задайте въпрос, както би го задал ваш клиент.</h3>
               </div>
               <p className="m-0 text-[16px] text-stone">Асистентът е обучен с данните на измислена фирма. Изберете каква и питайте за цени, часове, наличности.</p>
@@ -182,16 +182,16 @@ export function Playground({ initial = 'neo', page = false }: { initial?: DemoTa
           }
           main={
             <div className="self-start overflow-hidden rounded-[20px] border border-line bg-white">
-              {/* key: a new conversation for each industry. This is the real NEO, not a simulation. */}
+              {/* key: a new conversation for each industry. This is the real Рецепция, not a simulation. */}
               <ChatWidget
                 key={current.key}
                 variant="inline"
                 industry={current.industry}
                 tone="friendly"
                 language="bg"
-                botName="NEO"
+                botName="Рецепция"
                 businessName={current.business}
-                welcomeMessage={`Здравейте! Аз съм NEO от ${current.business}. С какво мога да помогна?`}
+                welcomeMessage={`Здравейте! Аз съм Рецепция от ${current.business}. С какво мога да помогна?`}
                 quickActions={[...current.examples]}
                 accentColor="#1F1D1A"
               />
@@ -205,7 +205,7 @@ export function Playground({ initial = 'neo', page = false }: { initial?: DemoTa
           side={
             <>
               <div>
-                <span className={EYEBROW}>CORE</span>
+                <span className={EYEBROW}>Тефтер</span>
                 <h3 className={SIDE_H}>Това вижда продавачът сутрин. И това вижда собственикът.</h3>
               </div>
               <p className="m-0 text-[16px] text-stone">
@@ -219,7 +219,7 @@ export function Playground({ initial = 'neo', page = false }: { initial?: DemoTa
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2 self-start text-[15px] font-semibold text-ink no-underline"
               >
-                Пълното демо на CORE <span aria-hidden="true">→</span>
+                Пълното демо на Тефтер <span aria-hidden="true">→</span>
               </a>
             </>
           }
@@ -236,7 +236,7 @@ export function Playground({ initial = 'neo', page = false }: { initial?: DemoTa
           side={
             <>
               <div>
-                <span className={EYEBROW}>ECHO</span>
+                <span className={EYEBROW}>Звезди</span>
                 <h3 className={SIDE_H}>Напомнянето, което клиентът ви получава ден преди часа.</h3>
               </div>
               {echo.form}

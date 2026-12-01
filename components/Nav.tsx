@@ -173,7 +173,7 @@ export function Nav() {
         </div>
 
         <div className="flex items-center gap-2">
-          {/* Вход за клиентите на CORE */}
+          {/* Вход за клиентите на Тефтер */}
           <a href="https://app.nextbot.me/vhod" className={cn(BTN_SECONDARY, 'whitespace-nowrap px-5 py-[10px] text-[15px]')}>
             Вход
           </a>{' '}

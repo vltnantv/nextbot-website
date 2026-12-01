@@ -6,7 +6,7 @@ import { CARD, SECTION, WRAP } from './refresh'
 // REBUILD-PLAN.md §4.8: four industry cards, each says which product does what there.
 
 const ITEMS = [
-  { who: 'Автокъщи и сервизи', does: 'CORE за екипа продавачи, NEO за въпросите за наличност и лизинг.', href: '/za/avtokashti' },
+  { who: 'Автокъщи и сервизи', does: 'Тефтер за екипа продавачи, Рецепция за въпросите за наличност и лизинг.', href: '/za/avtokashti' },
   { who: 'Клиники и салони', does: 'Записване на часове в чата, напомняне ден преди, отзив след това.', href: '/za/kliniki' },
   { who: 'Агенции за имоти', does: 'Квалифициране на купувачи и огледи, разпределени към брокерите.', href: '/za/imoti' },
   { who: 'Търговия и услуги', does: 'Онлайн магазин, вътрешна система за поръчки и склад, приложение за екипа.', href: '/razrabotka' },

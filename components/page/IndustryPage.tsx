@@ -29,7 +29,7 @@ export function IndustryPage({
   example: ChatLine[]
   faq?: FaqItem[]
   endTitle: string
-  /** CORE „Днес“ with rows from this industry (copy/VISUALS.md) */
+  /** Тефтер „Днес“ with rows from this industry (copy/VISUALS.md) */
   today?: keyof typeof INDUSTRY_ROWS
 }) {
   return (

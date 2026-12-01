@@ -4,9 +4,9 @@ export type NavItem = { label: string; href: string; description?: string; badge
 
 /** Ready products: name + what it is, in one line. */
 export const PRODUCTS: NavItem[] = [
-  { label: "CORE", href: "/core", description: "Клиенти и продажби на едно място" },
-  { label: "NEO", href: "/neo", description: "Асистент за запитвания в сайта и съобщенията" },
-  { label: "ECHO", href: "/echo", description: "Напомняния за час и отзиви в Google" },
+  { label: "Тефтер", href: "/core", description: "Клиенти и продажби на едно място" },
+  { label: "Рецепция", href: "/neo", description: "Асистент за запитвания в сайта и съобщенията" },
+  { label: "Звезди", href: "/echo", description: "Напомняния за час и отзиви в Google" },
   { label: "ARIA", href: "/aria", description: "Гласов асистент, който вдига телефона", badge: "Скоро" },
 ];
 

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-// REBUILD-PLAN.md §4.3 „Таб ECHO“: a form on the left, the client's phone on the right. The message updates
+// REBUILD-PLAN.md §4.3 „Таб Звезди“: a form on the left, the client's phone on the right. The message updates
 // as you type; „Изпрати тестово“ only plays the delivery - nothing is sent anywhere.
 
 type Kind = 'rem' | 'rev'
@@ -20,7 +20,7 @@ function message(kind: Kind, name: string, service: string, time: string) {
   return `Здравейте, ${first}! Напомняме за вашия час за ${svc} утре в ${time || '10:30'} в клиника „Усмивка“, ул. „Шипка“ 14. Ако не можете, отговорете с „не“ и ще ви предложим друг час. До утре!`
 }
 
-/** State of the ECHO demo; returns the form (left side of the stage) and the phone (right side). */
+/** State of the Звезди demo; returns the form (left side of the stage) and the phone (right side). */
 export function useEchoDemo() {
   const [name, setName] = useState('Мария Петрова')
   const [service, setService] = useState('почистване на зъби')

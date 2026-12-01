@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { EASE } from '@/lib/motion'
 import { useMounted } from '@/components/motion/useMounted'
 
-// Homepage signature (copy/UNIQUE.md „Часовник на деня“), inside the NEO section (DESIGN-REFRESH.md §4: signatures
+// Homepage signature (copy/UNIQUE.md „Часовник на деня“), inside the Рецепция section (DESIGN-REFRESH.md §4: signatures
 // stay, as part of the sections). Hairline rows, no cards.: a day strip 08:00–24:00. While you scroll an
 // arrow moves along it and at 12:40, 19:15, 22:47 and 23:58 a client message pops up, each „отговорено“.
 // The messages are illustrations reused from copy/ (home, neo, branshove) and the block is labelled „Пример“.

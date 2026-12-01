@@ -1,6 +1,6 @@
 import { plural } from '@/lib/crm'
 
-// Industry pages (copy/VISUALS.md): the cropped „Днес“ screen of CORE with rows from that industry. One component,
+// Industry pages (copy/VISUALS.md): the cropped „Днес“ screen of Тефтер with rows from that industry. One component,
 // different data - a live component in the look of design/core-app.html (cream, hairlines, stage as a dot with a
 // word), not a screenshot. Made-up names („Пример“, „Демо“, „Образец“), phones with XXX.
 

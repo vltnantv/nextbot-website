@@ -187,7 +187,7 @@ function demoConfirmationContent(data: DemoBooking) {
         ${nextStep('3', 'Работи и отчита', 'Всяка седмица получавате отчет: колко запитвания и колко записани часове.')}
       </table>
 
-      <a href="https://www.nextbot.me/demo" style="display: inline-block; padding: 13px 26px; background-color: #1F1D1A; color: #FAF7F2; font-family: ${font}; font-size: 15px; font-weight: 500; text-decoration: none; border-radius: 999px;">Пробвайте NEO междувременно</a>
+      <a href="https://www.nextbot.me/demo" style="display: inline-block; padding: 13px 26px; background-color: #1F1D1A; color: #FAF7F2; font-family: ${font}; font-size: 15px; font-weight: 500; text-decoration: none; border-radius: 999px;">Пробвайте Рецепция междувременно</a>
 
       <p style="margin: 28px 0 0; font-family: ${font}; font-size: 14px; color: #6F6A62; line-height: 1.6;">
         Въпроси? Отговорете на този имейл или се обадете на +359 894 288 119 (и във Viber).
@@ -433,7 +433,7 @@ export interface Enquiry {
   problem: string
   lang: string
   page: string
-  /** false when it could not be saved to CORE as well */
+  /** false when it could not be saved to Тефтер as well */
   savedInCore: boolean
 }
 
@@ -454,7 +454,7 @@ export async function sendEnquiryNotification(data: Enquiry) {
           ${divider()}
           ${infoRow('Страница', `${data.page} (${data.lang.toUpperCase()})`)}
           ${divider()}
-          ${infoRow('В CORE', data.savedInCore ? 'Да, като нов клиент' : 'Не (само този имейл)')}
+          ${infoRow('В Тефтер', data.savedInCore ? 'Да, като нов клиент' : 'Не (само този имейл)')}
         </table>
       </td>
     `),

@@ -10,17 +10,17 @@ import { ECHO_ADDON } from '@/lib/prices'
 // Text: copy/echo.md - word for word; h1 and subtitle from copy/UNIQUE.md („Пътят на един клиент“).
 // No made-up numbers or reviews. Status: new - the page leads to a call, not „buy now“.
 
-export const metadata: Metadata = pageMeta({ title: 'ECHO — върнете клиентите, които вече имате | NextBot', description: 'ECHO напомня на клиентите за час, пита за отзив в Google след покупка и връща стари клиенти с оферта.', path: '/echo' })
+export const metadata: Metadata = pageMeta({ title: 'Звезди — върнете клиентите, които вече имате | NextBot', description: 'Звезди напомня на клиентите за час, пита за отзив в Google след покупка и връща стари клиенти с оферта.', path: '/echo' })
 
 export default function EchoPage() {
   return (
     <>
       <ProductHero
-        eyebrow="ECHO · Напомняния и отзиви"
+        eyebrow="Звезди · Напомняния и отзиви"
         // (copy/echo.md h1 was: Най-лесният нов клиент е този, който вече е бил при вас.)
         title="Клиентът не свършва с първата покупка."
-        lead="ECHO е следващото съобщение."
-        text="ECHO пише на клиентите в точния момент: напомня им за час, пита ги как е минало и се връща към тези, които отдавна не са идвали."
+        lead="Звезди е следващото съобщение."
+        text="Звезди пише на клиентите в точния момент: напомня им за час, пита ги как е минало и се връща към тези, които отдавна не са идвали."
         primary={CTA}
         secondary={{ label: 'Вижте как работи', href: '#kak-raboti' }}
       />
@@ -31,7 +31,7 @@ export default function EchoPage() {
         <EchoTimeline />
       </Section>
 
-      {/* copy/VISUALS.md: ECHO is not a program yet - the messages as the client gets them, on a phone */}
+      {/* copy/VISUALS.md: Звезди is not a program yet - the messages as the client gets them, on a phone */}
       <Section>
         <Reveal className="flex flex-col items-center gap-2">
           <span className="text-[14px] text-stone">Пример за съобщения</span>
@@ -41,7 +41,7 @@ export default function EchoPage() {
 
       <Section title="Връзка с останалото" deep>
         <Reveal>
-          <p className="m-0 max-w-[640px] text-[19px]">ECHO работи със списъка на клиентите в CORE. Знае кой кога е идвал и кому да пише.</p>
+          <p className="m-0 max-w-[640px] text-[19px]">Звезди работи със списъка на клиентите в Тефтер. Знае кой кога е идвал и кому да пише.</p>
         </Reveal>
       </Section>
 
@@ -50,13 +50,13 @@ export default function EchoPage() {
           items={[
             // [ПРОВЕРИ с юрист] - not shown until checked (copy/echo.md):
             // { q: 'Пише ли на хората без тяхно съгласие?', a: 'Съобщения се пращат само на клиенти, които са дали съгласие да получават такива. Настройваме го заедно и спазваме закона.' },
-            { q: 'Мога ли да виждам какво е изпратено?', a: 'Да, всичко е в CORE.' },
-            { q: 'Може ли да спре?', a: 'Да. Клиентът може да откаже по всяко време, а вие да изключите ECHO.' },
+            { q: 'Мога ли да виждам какво е изпратено?', a: 'Да, всичко е в Тефтер.' },
+            { q: 'Може ли да спре?', a: 'Да. Клиентът може да откаже по всяко време, а вие да изключите Звезди.' },
             {
               q: 'Включено ли е в цената?',
               a: (
                 <>
-                  ECHO е добавка към CORE и NEO (+{ECHO_ADDON} €) и е включен в CORE + NEO. <TextLink href="/ceni">Вижте цените</TextLink>.
+                  Звезди е добавка към Тефтер и Рецепция (+{ECHO_ADDON} €) и влиза в цената на Тефтер + Рецепция. <TextLink href="/ceni">Вижте цените</TextLink>.
                 </>
               ),
             },

@@ -6,7 +6,7 @@ import { VIEWPORT } from '@/lib/motion'
 import { ExampleTag } from './ExampleTag'
 
 // WEB signature (copy/UNIQUE.md „Плъзгач преди/след“): two made-up mockups on top of each other. Left - a
-// crowded site with tiny text and no chat; right - a clean site with NEO in the corner. The handle is dragged
+// crowded site with tiny text and no chat; right - a clean site with Рецепция in the corner. The handle is dragged
 // (mouse, finger) or moved with the arrow keys. Mockups are shapes only: no real brands, no invented text.
 
 const clamp = (v: number) => Math.min(100, Math.max(0, v))
@@ -76,10 +76,10 @@ function After() {
         </div>
         <span className="rounded-[18px] bg-[#E9DCC8]" />
       </div>
-      {/* NEO in the corner */}
+      {/* Рецепция in the corner */}
       <div className="absolute bottom-3 right-3 flex w-[42%] max-w-[220px] flex-col gap-2 rounded-[16px] border border-line bg-white p-3 shadow-[0_12px_32px_rgba(31,29,26,.12)] sm:bottom-5 sm:right-5">
         <span className="flex items-center gap-1.5 text-[12px] font-semibold">
-          NEO
+          Рецепция
         </span>
         <span className="h-2 w-[80%] rounded-full bg-cream-deep" />
         <span className="h-2 w-[55%] self-end rounded-full bg-ink/80" />

@@ -6,8 +6,8 @@ import { CarStory } from '@/components/signature/CarStory'
 // Text: copy/branshove.md (/za/avtokashti) - word for word; h1 and subtitle from copy/UNIQUE.md („Петък, 21:14“).
 // The conversations are illustrations and are marked so. No made-up numbers or reviews.
 // „Как помагаме“ is replaced by the signature (copy/UNIQUE.md). Its copy, for reference:
-//   1. NEO отговаря в сайта: модели, цени, лизинг, наличност. 2. Записва тест драйв или оглед за свободен час.
-//   3. CORE пази всеки интерес с етап и дата на обаждане. 4. ECHO напомня за сервиз и пита за отзив.
+//   1. Рецепция отговаря в сайта: модели, цени, лизинг, наличност. 2. Записва тест драйв или оглед за свободен час.
+//   3. Тефтер пази всеки интерес с етап и дата на обаждане. 4. Звезди напомня за сервиз и пита за отзив.
 
 export const metadata: Metadata = pageMeta({ title: 'NextBot за автокъщи и сервизи', description: 'Отговаряйте на запитванията за коли и сервиз веднага, записвайте огледи и не губете клиент, който е казал „ще помисля“.', path: '/za/avtokashti' })
 

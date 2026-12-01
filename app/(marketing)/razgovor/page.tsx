@@ -31,7 +31,7 @@ export default function BookCallPage() {
               <ol className="m-0 flex list-none flex-col gap-3 p-0">
                 {[
                   'Питаме как клиентите ви се свързват с вас.',
-                  'Показваме NEO с примери от вашия бранш.',
+                  'Показваме Рецепция с примери от вашия бранш.',
                   'Ако има смисъл, предлагаме план или разработка и цена. Без натиск.',
                 ].map((s, i) => (
                   <li key={s} className="flex gap-3 text-[17px]">

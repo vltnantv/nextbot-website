@@ -38,7 +38,7 @@ const ROWS = [
 export function Shelf() {
   return (
     <div className="relative z-[1] grid grid-cols-1 gap-3 min-[460px]:grid-cols-2" aria-label="Какво изграждаме">
-      <Tile name="CORE" category="клиенти и продажби" href="#probvaite" tab="core" more="Пробвайте">
+      <Tile name="Тефтер" category="клиенти и продажби" href="#probvaite" tab="core" more="Пробвайте">
         <div className="overflow-hidden rounded-[10px] border border-line text-[11px]" aria-hidden="true">
           <div className="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_auto] gap-1.5 bg-cream-deep px-2 py-[7px] text-[9.5px] font-bold uppercase tracking-[0.06em] text-stone">
             <span>Клиент</span>
@@ -55,7 +55,7 @@ export function Shelf() {
         </div>
       </Tile>
 
-      <Tile name="NEO" category="асистент за запитвания" href="#probvaite" tab="neo" more="Пробвайте">
+      <Tile name="Рецепция" category="асистент за запитвания" href="#probvaite" tab="neo" more="Пробвайте">
         <div className="flex flex-col gap-1.5 text-[11.5px] leading-[1.35]" aria-hidden="true">
           <span className="max-w-[88%] self-start rounded-xl rounded-bl-[3px] bg-cream-deep px-2.5 py-[7px]">Здравейте! С какво мога да помогна?</span>
           <span className="max-w-[88%] self-end rounded-xl rounded-br-[3px] bg-ink px-2.5 py-[7px] text-cream">Има ли свободен час утре?</span>

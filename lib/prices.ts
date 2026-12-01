@@ -1,7 +1,7 @@
 // All prices in ONE place (BRAND.md „Цени“). EUR, without VAT. Pages read from here - never hard-code a price.
 //
-// 25.10.2026: new model. Products are sold separately (CORE, NEO) or together (CORE + NEO, the usual choice);
-// ECHO is an add-on, included in the bundle. Development (sites, systems, apps) is quoted after a call.
+// 25.10.2026: new model. Products are sold separately (Тефтер, Рецепция) or together (Тефтер + Рецепция, the usual choice);
+// Звезди is an add-on, included in the bundle. Development (sites, systems, apps) is quoted after a call.
 
 export type Plan = {
   id: 'core' | 'bundle' | 'neo'
@@ -15,7 +15,7 @@ export type Plan = {
   /** EUR per month when paid yearly (ANNUAL_FREE_MONTHS free) */
   yearlyMonthly: number
   setup: number
-  /** people included in CORE (null: no CORE in the plan) */
+  /** people included in Тефтер (null: no Тефтер in the plan) */
   seats: number | null
   /** setup includes a visit on site */
   onSite?: boolean
@@ -50,7 +50,7 @@ export const PLANS: Plan[] = [
     seats: 10,
     onSite: true,
     popular: true,
-    features: ['NEO във всички канали', 'CORE за до 10 души', 'ECHO включен: напомняния и отзиви', 'Седмичен отчет', 'Приоритетна поддръжка по телефон'],
+    features: ['Рецепция във всички канали', 'Тефтер за до 10 души', 'Звезди в цената: напомняния и отзиви', 'Седмичен отчет', 'Приоритетна поддръжка по телефон'],
   },
   {
     id: 'neo',
@@ -65,9 +65,9 @@ export const PLANS: Plan[] = [
   },
 ]
 
-/** ECHO as an add-on to CORE or NEO (included in CORE + NEO). */
+/** Звезди as an add-on to Тефтер or Рецепция (included in Тефтер + Рецепция). */
 export const ECHO_ADDON = 29
-/** Each person in CORE above the plan's seats. */
+/** Each person in Тефтер above the plan's seats. */
 export const CORE_EXTRA_SEAT = 15
 /** Про: several sites, voice assistant, links with the client's programs. Quoted after a call. */
 export const PRO_FROM = 299
@@ -87,8 +87,8 @@ export const WEB_OFFERS: WebOffer[] = [
 ]
 
 export const WEB_RULES = {
-  neoTrialMonths: 1, // every site comes with NEO free for 1 month
-  growthDiscountPercent: 30, // business site with the CORE + NEO plan
+  neoTrialMonths: 1, // every site comes with Рецепция free for 1 month
+  growthDiscountPercent: 30, // business site with the Тефтер + Рецепция plan
 }
 
 export const GUARANTEE_DAYS = 14

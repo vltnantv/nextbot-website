@@ -6,7 +6,7 @@ import { useMounted } from '@/components/motion/useMounted'
 import { Stagger } from '@/components/motion/Stagger'
 import { ExampleTag } from './ExampleTag'
 
-// ECHO signature (copy/UNIQUE.md „Времева линия“): a vertical line with 4 points that draws itself while
+// Звезди signature (copy/UNIQUE.md „Времева линия“): a vertical line with 4 points that draws itself while
 // you scroll: Ден 0 „Посещение“ → Ден 1 „Как мина?“ → Ден 30 „Напомняне“ → Ден 180 „Отдавна не сме се
 // виждали“, each with a short message. Messages for Ден 1 and Ден 30 are the examples from copy/echo.md.
 // Server / no JS / reduced motion: the line is fully drawn.

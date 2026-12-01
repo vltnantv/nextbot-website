@@ -16,10 +16,10 @@ import { CTA } from "@/lib/site-nav";
 import { BTN_PRIMARY } from "@/components/home/ui";
 import { saveNote } from "@/components/forms/note";
 
-// /ceni signature (REBUILD-PLAN.md §6): what you need, people in the system, ECHO. Shows which plan fits and the
-// monthly total - every number from lib/prices.ts. Both products -> CORE + NEO (ECHO included); the system alone
-// -> CORE (+ a seat price above 3 people, Про above 10); the assistant alone -> NEO. ECHO „Да“ adds the add-on
-// to CORE or NEO. „Запазете разговор“ carries the choice to /razgovor as a note.
+// /ceni signature (REBUILD-PLAN.md §6): what you need, people in the system, Звезди. Shows which plan fits and the
+// monthly total - every number from lib/prices.ts. Both products -> Тефтер + Рецепция (Звезди included); the system alone
+// -> Тефтер (+ a seat price above 3 people, Про above 10); the assistant alone -> Рецепция. Звезди „Да“ adds the add-on
+// to Тефтер or Рецепция. „Запазете разговор“ carries the choice to /razgovor as a note.
 
 type Need = "neo" | "core" | "both";
 type People = 3 | 10 | 11;
@@ -96,21 +96,21 @@ function fitFor(need: Need, people: People, echo: boolean): Fit {
       name: p.name,
       monthly: p.monthly,
       setup: eur(p.setup),
-      note: `До ${p.seats} души, ECHO включен.`,
+      note: `До ${p.seats} души, Звезди в цената.`,
     };
   }
   const p = plan(need);
-  // people above the plan's seats (only CORE has seats)
+  // people above the plan's seats (only Тефтер has seats)
   const extra =
     need === "core" && p.seats !== null && people > p.seats
       ? (people - p.seats) * CORE_EXTRA_SEAT
       : 0;
   const notes = [
     extra ? `+${eur(extra)} за ${people - p.seats!} души над ${p.seats}` : null,
-    echo ? `+${eur(ECHO_ADDON)} за ECHO` : null,
+    echo ? `+${eur(ECHO_ADDON)} за Звезди` : null,
   ].filter(Boolean);
   const bundle = plan("bundle");
-  // honest hint: with many people the bundle costs less than CORE alone
+  // honest hint: with many people the bundle costs less than Тефтер alone
   if (
     need === "core" &&
     p.monthly + extra + (echo ? ECHO_ADDON : 0) > bundle.monthly
@@ -120,7 +120,7 @@ function fitFor(need: Need, people: People, echo: boolean): Fit {
     );
   return {
     key: `${p.id}-${people}-${echo}`,
-    name: echo ? `${p.name} + ECHO` : p.name,
+    name: echo ? `${p.name} + Звезди` : p.name,
     monthly: p.monthly + extra + (echo ? ECHO_ADDON : 0),
     setup: eur(p.setup),
     note: notes.length ? notes.join(" · ") : undefined,
@@ -145,7 +145,7 @@ export function PlanBuilder() {
     need !== "neo"
       ? `Души: ${people === 3 ? "до 3" : people === 10 ? "до 10" : "повече"}`
       : null,
-    echo === "yes" && need !== "both" ? "ECHO" : null,
+    echo === "yes" && need !== "both" ? "Звезди" : null,
   ]
     .filter(Boolean)
     .join(" · ");
@@ -176,7 +176,7 @@ export function PlanBuilder() {
           />
         )}
         <Choice
-          label="ECHO напомняния"
+          label="Звезди напомняния"
           value={echo}
           onChange={setEcho}
           options={[

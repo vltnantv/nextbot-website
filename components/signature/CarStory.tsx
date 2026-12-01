@@ -2,15 +2,15 @@ import { Reveal } from '@/components/motion/Reveal'
 import { ExampleTag } from './ExampleTag'
 
 // Car dealers signature (copy/UNIQUE.md „Историята“): a scroll story in 4 frames - 21:14 enquiry →
-// 21:14 answer → 21:20 viewing booked for Saturday → Monday „Обадете се на Иван (оглед в събота)“ in CORE.
+// 21:14 answer → 21:20 viewing booked for Saturday → Monday „Обадете се на Иван (оглед в събота)“ in Тефтер.
 // The enquiry and the answer are the example from copy/branshove.md. Names are made up: labelled so.
 // Each frame floats in on its own as you scroll (Reveal), so the story is read in order.
 
 const FRAMES = [
   { when: '21:14', where: 'Сайт', bubble: 'u' as const, text: 'Има ли лизинг за този Golf?' },
-  { when: '21:14', where: 'NEO', bubble: 'b' as const, text: 'Да, предлагаме лизинг. Искате ли да запазя час за оглед и разговор с търговец?' },
-  { when: '21:20', where: 'NEO', bubble: 'note' as const, text: 'Записан оглед за събота' },
-  { when: 'Понеделник', where: 'CORE', bubble: 'core' as const, text: 'Обадете се на Иван (оглед в събота)' },
+  { when: '21:14', where: 'Рецепция', bubble: 'b' as const, text: 'Да, предлагаме лизинг. Искате ли да запазя час за оглед и разговор с търговец?' },
+  { when: '21:20', where: 'Рецепция', bubble: 'note' as const, text: 'Записан оглед за събота' },
+  { when: 'Понеделник', where: 'Тефтер', bubble: 'core' as const, text: 'Обадете се на Иван (оглед в събота)' },
 ]
 
 export function CarStory() {

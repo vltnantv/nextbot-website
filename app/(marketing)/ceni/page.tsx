@@ -12,10 +12,10 @@ import { FaqList, ProductHero, Section } from '@/components/page/blocks'
 import { CTA } from '@/lib/site-nav'
 import { ANNUAL_FREE_MONTHS, DEV_OFFER_DAYS, ECHO_ADDON, GUARANTEE_DAYS, PILOT, PRO_FROM, STUDIO_FROM, WEB_OFFERS, eur } from '@/lib/prices'
 
-// REBUILD-PLAN.md §5.2: the plan builder, the three plans (same cards as the homepage), the ECHO add-on, Про,
+// REBUILD-PLAN.md §5.2: the plan builder, the three plans (same cards as the homepage), the Звезди add-on, Про,
 // sites and development. h1 and subtitle from copy/UNIQUE.md („Сглобете пакета“). Every number from lib/prices.ts.
 
-export const metadata: Metadata = pageMeta({ title: 'Цени | NextBot', description: 'Цени на CORE, NEO и CORE + NEO, добавката ECHO, сайтове и разработка по поръчка. В евро, без ДДС.', path: '/ceni' })
+export const metadata: Metadata = pageMeta({ title: 'Цени | NextBot', description: 'Цени на Тефтер, Рецепция и Тефтер + Рецепция, добавката Звезди, сайтове и разработка по поръчка. В евро, без ДДС.', path: '/ceni' })
 
 const web = WEB_OFFERS.map((o) => (o.from !== null ? `${o.name} от ${eur(o.from)}` : `${o.name} ${eur(o.monthly!)}/месец`)).join(' · ')
 
@@ -39,18 +39,18 @@ export default function PricesPage() {
       <Section id="paketi" title="Планове">
         <PlanCards />
         {/* Channels line: confirmed by Valentin, 01.10.2026 */}
-        <p className="m-0 text-[15px] text-stone">Сега NEO работи в сайта. Другите канали са скоро.</p>
+        <p className="m-0 text-[15px] text-stone">Сега Рецепция работи в сайта. Другите канали са скоро.</p>
       </Section>
 
       <Section deep>
         <Stagger className="grid gap-5 min-[900px]:grid-cols-2 min-[1100px]:grid-cols-3">
           <Tilt className={`${CARD} flex flex-col gap-3 p-7`}>
-            <span className={`${H} text-[20px]`}>ECHO · напомняния и отзиви</span>
+            <span className={`${H} text-[20px]`}>Звезди · напомняния и отзиви</span>
             <p className="m-0 text-[16px] text-stone">
-              Добавка към CORE или NEO: +{eur(ECHO_ADDON)} на месец. Включен е в CORE + NEO.
+              Добавка към Тефтер или Рецепция: +{eur(ECHO_ADDON)} на месец. Влиза в цената на Тефтер + Рецепция.
             </p>
             <Link href="/echo" className="group mt-auto text-[15px] font-medium text-ink">
-              Повече за ECHO <Arrow />
+              Повече за Звезди <Arrow />
             </Link>
           </Tilt>
           <Tilt className={`${CARD} flex flex-col gap-3 p-7`}>

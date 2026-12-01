@@ -1,4 +1,4 @@
-// ECHO (copy/VISUALS.md): ECHO is not a program yet, so no fake interface - a phone with the three messages the
+// Звезди (copy/VISUALS.md): Звезди is not a program yet, so no fake interface - a phone with the three messages the
 // client receives, one under the other. Plain grey bubbles, no Viber or other brand logo. A small grey label over
 // each. Texts approved by Valentin (04.10.2026); made-up name „Мария“; the review link is underlined text.
 

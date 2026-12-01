@@ -17,12 +17,12 @@ const bundleSeats = PLANS.find((p) => p.id === 'bundle')!.seats
 // Text: copy/core.md - word for word. Status: built on the existing dashboard, so the page talks about
 // the pilot programme, not „buy now“.
 
-export const metadata: Metadata = pageMeta({ title: 'CORE — всички ваши клиенти на едно място | NextBot', description: 'CORE пази клиентите, етапите и напомнянията за обаждане в една проста система на български. Без таблици и тетрадки.', path: '/core' })
+export const metadata: Metadata = pageMeta({ title: 'Тефтер — всички ваши клиенти на едно място | NextBot', description: 'Тефтер пази клиентите, етапите и напомнянията за обаждане в една проста система на български. Без таблици и тетрадки.', path: '/core' })
 
 const PRICES = '/ceni'
 
-// „Сайт и NEO → CORE → ECHO (повторни клиенти и отзиви)“
-const FLOW = ['Сайт и NEO', 'CORE', 'ECHO (повторни клиенти и отзиви)']
+// „Сайт и Рецепция → Тефтер → Звезди (повторни клиенти и отзиви)“
+const FLOW = ['Сайт и Рецепция', 'Тефтер', 'Звезди (повторни клиенти и отзиви)']
 
 const AUDIENCE = [
   { label: 'автокъщи и сервизи', href: '/za/avtokashti' },
@@ -34,12 +34,12 @@ export default function CorePage() {
   return (
     <>
       <ProductHero
-        eyebrow="CORE · Клиенти и продажби"
+        eyebrow="Тефтер · Клиенти и продажби"
         // h1 and subtitle: copy/UNIQUE.md („Вашето утро“); the text: copy/core.md
         // (copy/core.md h1 was: Всички клиенти на едно място. И кога да се обадите на всеки.)
         title="Отваряте и знаете на кого да се обадите."
         lead="Без тетрадки. Без „къде го записах?“"
-        text="CORE замества тетрадките, таблиците и бележките. Записва всяко запитване, пази историята и ви напомня кого да потърсите днес."
+        text="Тефтер замества тетрадките, таблиците и бележките. Записва всяко запитване, пази историята и ви напомня кого да потърсите днес."
         primary={CTA}
         secondary={{ label: 'Вижте как изглежда', href: '#vasheto-utro' }}
         note="В момента го въвеждаме при първите бизнеси от пилотната програма."
@@ -68,12 +68,12 @@ export default function CorePage() {
 
       <Section title="Свързан е с останалото" deep>
         <Reveal className="flex flex-col gap-8">
-          <p className="m-0 max-w-[640px] text-[19px]">Запитванията от NEO и сайта влизат в CORE автоматично. Не ги преписвате.</p>
-          {/* Сайт и NEO → CORE → ECHO: the arrows draw themselves one after another */}
+          <p className="m-0 max-w-[640px] text-[19px]">Запитванията от Рецепция и сайта влизат в Тефтер автоматично. Не ги преписвате.</p>
+          {/* Сайт и Рецепция → Тефтер → Звезди: the arrows draw themselves one after another */}
           <ol className="m-0 flex list-none flex-wrap items-center gap-3 p-0" aria-label="Схема">
             {FLOW.map((step, i) => (
               <li key={step} className="flex items-center gap-3">
-                <span className={`${CARD} rounded-full px-5 py-2.5 ${step === 'CORE' ? `${H} border-ink text-[17px]` : 'text-[16px]'}`}>{step}</span>
+                <span className={`${CARD} rounded-full px-5 py-2.5 ${step === 'Тефтер' ? `${H} border-ink text-[17px]` : 'text-[16px]'}`}>{step}</span>
                 {i < FLOW.length - 1 && (
                   <DrawLine arrow className="h-3 w-12" delay={0.3 + i * 1.2} />
                 )}
@@ -99,7 +99,7 @@ export default function CorePage() {
         <FaqList
           items={[
             { q: 'Трябва ли да замествам програмите, които ползвам?', a: 'Не. Започваме с това, което вече имате, и прехвърляме клиентите ви.' },
-            { q: 'Колко души могат да работят в системата?', a: `В CORE — до ${coreSeats} души (+${CORE_EXTRA_SEAT} € на месец за всеки следващ), в CORE + NEO — до ${bundleSeats}. За повече: Про, по договаряне.` },
+            { q: 'Колко души могат да работят в системата?', a: `В Тефтер — до ${coreSeats} души (+${CORE_EXTRA_SEAT} € на месец за всеки следващ), в Тефтер + Рецепция — до ${bundleSeats}. За повече: Про, по договаряне.` },
             { q: 'Може ли да прехвърлите клиентите ми от таблица?', a: 'Да. Прехвърляме ги при настройката.' },
             { q: 'Сложно ли е за обучение?', a: 'Показваме го на екипа ви на един разговор. Всичко е на български.' },
             // [ПРОВЕРИ] - not shown until checked (copy/core.md):
@@ -108,7 +108,7 @@ export default function CorePage() {
               q: 'Колко струва?',
               a: (
                 <>
-                  CORE е самостоятелен план или част от CORE + NEO. <TextLink href={PRICES}>Вижте цените</TextLink>.
+                  Тефтер е самостоятелен план или част от Тефтер + Рецепция. <TextLink href={PRICES}>Вижте цените</TextLink>.
                 </>
               ),
             },

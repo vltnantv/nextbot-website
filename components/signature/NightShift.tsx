@@ -6,8 +6,8 @@ import { EASE, VIEWPORT } from '@/lib/motion'
 import { useMounted } from '@/components/motion/useMounted'
 import { ExampleTag } from './ExampleTag'
 
-// NEO signature (copy/UNIQUE.md „Нощна лента“): 20:00 → 07:00 with a „Час“ slider. Moving it shows the
-// messages up to that hour, each answered by NEO. Messages and answers are reused from copy/ (neo, home,
+// Рецепция signature (copy/UNIQUE.md „Нощна лента“): 20:00 → 07:00 with a „Час“ slider. Moving it shows the
+// messages up to that hour, each answered by Рецепция. Messages and answers are reused from copy/ (neo, home,
 // branshove); times and the morning summary are illustrations and labelled so.
 // Every message keeps its place in the layout (only opacity/transform change), so nothing jumps.
 // Server / no JS / reduced motion: the whole night is shown. With JS it plays once when scrolled into view.

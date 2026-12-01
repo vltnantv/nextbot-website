@@ -155,7 +155,7 @@ export function Lines({ items }: { items: string[] }) {
   )
 }
 
-/** Numbered points as cards; text may contain a bold product name (e.g. „**NEO** отговаря…“). */
+/** Numbered points as cards; text may contain a bold product name (e.g. „**Рецепция** отговаря…“). */
 export function Points({ items, cols = 3 }: { items: React.ReactNode[]; cols?: 2 | 3 | 4 }) {
   const grid = cols === 4 ? 'min-[900px]:grid-cols-2 min-[1100px]:grid-cols-4' : cols === 2 ? 'min-[900px]:grid-cols-2' : 'min-[900px]:grid-cols-3'
   return (

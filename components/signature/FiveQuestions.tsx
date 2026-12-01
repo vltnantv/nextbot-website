@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { EASE } from '@/lib/motion'
 import { ExampleTag } from './ExampleTag'
 
-// Hotels signature (copy/UNIQUE.md „Пет въпроса“): five question cards; clicking one turns it into NEO's
+// Hotels signature (copy/UNIQUE.md „Пет въпроса“): five question cards; clicking one turns it into Рецепция's
 // answer. The questions are from UNIQUE.md; the room answer is the example from copy/branshove.md,
 // the others are illustrations for a made-up hotel (labelled „Пример“).
 
@@ -49,7 +49,7 @@ export function FiveQuestions() {
                       className="flex flex-col gap-2"
                     >
                       <span className="flex items-center gap-1.5 text-[13px] font-semibold">
-                        NEO
+                        Рецепция
                       </span>
                       <span className="text-[16px] leading-snug">{item.a}</span>
                     </motion.span>

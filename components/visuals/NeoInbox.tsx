@@ -2,9 +2,9 @@
 
 import { useState } from 'react'
 
-// NEO „Входяща кутия“ (copy/VISUALS.md): 4 conversations on the left, the open one on the right. A live component
+// Рецепция „Входяща кутия“ (copy/VISUALS.md): 4 conversations on the left, the open one on the right. A live component
 // in the look of design/core-app.html - cream, ink, hairlines, dots instead of pills, Onest 13-14 px, no violet.
-// Made-up data: an obviously fictional clinic and clients, phones with XXX. The questions and NEO's answers are
+// Made-up data: an obviously fictional clinic and clients, phones with XXX. The questions and Рецепция's answers are
 // the examples from copy/neo.md, copy/branshove.md and the homepage.
 
 type Msg = { from: 'client' | 'neo'; text: string }
@@ -116,13 +116,13 @@ export function NeoInbox() {
             <span className="block text-[13px] text-stone">Дентален кабинет „Пример“ · от сайта</span>
           </span>
           <span className="flex shrink-0 items-center text-[13px] text-stone">
-            NEO отговаря
+            Рецепция отговаря
           </span>
         </div>
         <div className="flex flex-1 flex-col gap-2.5 px-5 py-5" aria-live="polite">
           {open.messages.map((m, i) => (
             <div key={i} className={`flex flex-col gap-1 ${m.from === 'client' ? 'items-start' : 'items-end'}`}>
-              {m.from === 'neo' && <span className="pr-1 text-[13px] text-[#8C867C]">NEO</span>}
+              {m.from === 'neo' && <span className="pr-1 text-[13px] text-[#8C867C]">Рецепция</span>}
               <span
                 className={`max-w-[82%] rounded-[12px] px-3.5 py-2.5 text-[14px] leading-snug ${
                   m.from === 'client' ? 'rounded-bl-[4px] bg-cream-deep' : 'rounded-br-[4px] border border-line bg-cream'
