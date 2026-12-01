@@ -5,7 +5,10 @@
 
 export type Plan = {
   id: 'core' | 'bundle' | 'neo'
+  /** Bulgarian name (REDESIGN-V2.md: CORE = Тефтер, NEO = Рецепция, ECHO = Звезди) */
   name: string
+  /** the same name in Latin letters, for the English pages */
+  nameEn: string
   /** one line: who this plan is for */
   forWhom: string
   monthly: number
@@ -26,7 +29,8 @@ const yearly = (m: number) => Math.round((m * (12 - ANNUAL_FREE_MONTHS)) / 12)
 export const PLANS: Plan[] = [
   {
     id: 'core',
-    name: 'CORE',
+    name: 'Тефтер',
+    nameEn: 'Tefter',
     forWhom: 'Имате екип и искате да виждате кой с кого говори и кой е забравен.',
     monthly: 59,
     yearlyMonthly: yearly(59),
@@ -37,7 +41,8 @@ export const PLANS: Plan[] = [
   },
   {
     id: 'bundle',
-    name: 'CORE + NEO',
+    name: 'Тефтер + Рецепция',
+    nameEn: 'Tefter + Retseptsia',
     forWhom: 'Цялата верига: асистентът отговаря, системата помни, екипът знае на кого да звънне.',
     monthly: 129,
     yearlyMonthly: yearly(129),
@@ -49,7 +54,8 @@ export const PLANS: Plan[] = [
   },
   {
     id: 'neo',
-    name: 'NEO',
+    name: 'Рецепция',
+    nameEn: 'Retseptsia',
     forWhom: 'Искате клиентите да получават отговор веднага, а вие – имената и телефоните им.',
     monthly: 79,
     yearlyMonthly: yearly(79),

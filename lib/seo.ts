@@ -26,6 +26,10 @@ export const PUBLIC_PAGES = [
   '/demo',
   '/za-nas',
   '/razgovor',
+  // redesign v2: EN at the root, BG under /bg (project pages are added in app/sitemap.ts)
+  '/bg',
+  '/proekti',
+  '/bg/proekti',
 ] as const
 
 /**

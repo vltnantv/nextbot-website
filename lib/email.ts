@@ -424,3 +424,39 @@ export async function sendHotelOutreachBg(data: HotelOutreachData) {
     `)
   })
 }
+
+// ─── Enquiry from the v2 homepage form (/api/zapitvane) ─────────────────────
+
+export interface Enquiry {
+  name: string
+  phone: string
+  problem: string
+  lang: string
+  page: string
+  /** false when it could not be saved to CORE as well */
+  savedInCore: boolean
+}
+
+/** Values must already be HTML-escaped by the route. */
+export async function sendEnquiryNotification(data: Enquiry) {
+  await deliver({
+    from: 'NextBot <noreply@nextbot.me>',
+    to: notificationEmail,
+    subject: `Ново запитване — ${data.name}`,
+    html: emailWrapper(`
+      <td style="padding: 36px;">
+        <p style="margin: 0 0 14px; font-family: ${font}; font-size: 13px; color: #1F9D63; font-weight: 600;">&#9679;&nbsp; Ново запитване от сайта</p>
+        <h1 style="margin: 0 0 22px; font-family: ${font}; font-size: 22px; font-weight: 600; color: #1F1D1A; letter-spacing: -0.02em;">${data.name}</h1>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+          ${infoRow('Телефон', `<a href="tel:${data.phone.replace(/\s/g, '')}" style="color: #1F1D1A;">${data.phone}</a>`)}
+          ${divider()}
+          ${infoRow('Проблем', data.problem.replace(/\n/g, '<br />'))}
+          ${divider()}
+          ${infoRow('Страница', `${data.page} (${data.lang.toUpperCase()})`)}
+          ${divider()}
+          ${infoRow('В CORE', data.savedInCore ? 'Да, като нов клиент' : 'Не (само този имейл)')}
+        </table>
+      </td>
+    `),
+  })
+}
