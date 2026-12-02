@@ -24,7 +24,6 @@ const bg = {
     language: 'Език',
     home: 'Начало',
   },
-  intro: 'NEXTBOT.',
   hero: {
     left: '(СОФТУЕРНА',
     right: 'КОМПАНИЯ)',
@@ -182,7 +181,6 @@ const en: Dict = {
     language: 'Language',
     home: 'Home',
   },
-  intro: 'NEXTBOT.',
   hero: {
     left: '(SOFTWARE',
     right: 'COMPANY)',

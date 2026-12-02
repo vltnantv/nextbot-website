@@ -11,7 +11,7 @@ export function V2Page({ lang, children, intro = false }: { lang: Lang; children
   return (
     <div lang={lang}>
       {lang === 'en' && <script dangerouslySetInnerHTML={{ __html: "document.documentElement.lang='en'" }} />}
-      {intro && <Intro lang={lang} />}
+      {intro && <Intro />}
       <a href="#main" className="v2-sr" style={{ zIndex: 60 }}>
         {lang === 'bg' ? 'Към съдържанието' : 'Skip to content'}
       </a>

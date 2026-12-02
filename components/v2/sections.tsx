@@ -6,10 +6,11 @@ import { DICT } from '@/lib/v2/dict'
 import { MEDIA, PRODUCT_NAMES, SITE, localePath, type Lang } from '@/lib/v2/site'
 import { ContactForm, HeroVideo, Problems } from './client'
 import { Huge, Media } from './parts'
+import { Logo } from './Logo'
 
 const price = (lang: Lang, n: number) => (lang === 'bg' ? eur(n) : `€${n.toLocaleString('en-GB')}`)
 
-export function Intro({ lang }: { lang: Lang }) {
+export function Intro() {
   return (
     <>
       {/* before anything paints: show the intro only on the first page of the session, never with reduced motion */}
@@ -19,8 +20,12 @@ export function Intro({ lang }: { lang: Lang }) {
             "try{if(!sessionStorage.getItem('nb-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('nb-intro');sessionStorage.setItem('nb-intro','1')}}catch(e){}",
         }}
       />
-      <div className="v2-intro" aria-hidden="true">
-        {DICT[lang].intro}
+      {/* black screen with the logo; Motion.tsx draws the ring, brings the arrow out and flies the logo into the nav */}
+      <div className="v2-intro" aria-hidden="true" data-intro="">
+        <div className="v2-intro-bg" data-intro-bg="" />
+        <div className="v2-intro-logo" data-intro-logo="">
+          <Logo size={120} drawId="v2-intro-draw" />
+        </div>
       </div>
     </>
   )

@@ -17,6 +17,11 @@ import Lenis from 'lenis'
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
 
+const centre = (el: Element) => {
+  const r = el.getBoundingClientRect()
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2 }
+}
+
 export function Motion() {
   useEffect(() => {
     const root = document.querySelector<HTMLElement>('.v2')
@@ -26,9 +31,10 @@ export function Motion() {
     let raf: ((time: number) => void) | null = null
     let decay: (() => void) | null = null
 
-    // hero letters wait for the intro (CSS, about 1.6 s from page start) when it is showing
-    const introShowing = document.documentElement.classList.contains('nb-intro')
-    const lettersDelay = introShowing ? Math.max(0.1, 1.55 - performance.now() / 1000) : 0.1
+    const html = document.documentElement
+    const intro = document.querySelector<HTMLElement>('[data-intro]')
+    // the GSAP intro takes over from the CSS safety net only before that one starts drawing (0.9 s)
+    const runIntro = !!intro && html.classList.contains('nb-intro') && performance.now() < 900
 
     mm.add('(prefers-reduced-motion: reduce)', () => {
       gsap.set('[data-hero-title] .ch', { yPercent: 0, y: 0, clearProps: 'transform' })
@@ -44,12 +50,56 @@ export function Motion() {
       gsap.ticker.lagSmoothing(0)
 
       // 2. hero letters, one after another
-      gsap.fromTo(
-        '[data-hero-title] .ch',
-        // y: 0 drops the CSS start offset (translateY 105%) that GSAP would otherwise read as pixels
-        { y: 0, yPercent: 105 },
-        { yPercent: 0, duration: 0.9, ease: 'power4.out', stagger: 0.05, delay: lettersDelay },
-      )
+      const letters = (delay: number) =>
+        gsap.fromTo(
+          '[data-hero-title] .ch',
+          // y: 0 drops the CSS start offset (translateY 105%) that GSAP would otherwise read as pixels
+          { y: 0, yPercent: 105 },
+          { yPercent: 0, duration: 0.9, ease: 'power4.out', stagger: 0.05, delay },
+        )
+
+      // 1. intro: (a) the ring draws itself, (b) the arrow comes out through the opening with an overshoot,
+      // (c) the logo shrinks and flies onto the nav logo (FLIP) while the black screen lifts, (d) hero letters.
+      // 1.7 s in all, once per session (the inline script in <Intro> decides), never with reduced motion.
+      const introLogo = intro?.querySelector<HTMLElement>('[data-intro-logo]')
+      const navLogo = document.querySelector<HTMLElement>('[data-nav-logo]')
+      if (runIntro && intro && introLogo && navLogo) {
+        html.classList.add('nb-intro-js')
+        const trace = intro.querySelector('[data-logo-trace]')
+        const arrow = intro.querySelector('[data-logo-arrow]')
+        const tl = gsap.timeline({
+          onComplete: () => {
+            intro.style.display = 'none'
+            html.classList.remove('nb-intro', 'nb-intro-js')
+          },
+        })
+        tl.fromTo(trace, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.inOut' })
+          // SVG user units: back along the arrow's own direction (tail lower left, tip upper right)
+          .fromTo(arrow, { x: -130, y: 150, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.4, ease: 'back.out(2.2)' }, 0.5)
+          // FLIP: function values are measured when this step starts (fonts and layout settled by then),
+          // so the logo flies from the centre exactly onto the nav logo
+          .to(
+            introLogo,
+            {
+              x: () => centre(navLogo).x - centre(introLogo).x,
+              y: () => centre(navLogo).y - centre(introLogo).y,
+              scale: () => navLogo.getBoundingClientRect().width / introLogo.getBoundingClientRect().width,
+              duration: 0.7,
+              ease: 'power3.inOut',
+            },
+            1.0,
+          )
+          .to(intro.querySelector('[data-intro-bg]'), { yPercent: -100, duration: 0.7, ease: 'power3.inOut' }, 1.0)
+          // (d) once the logo has landed
+          .add(() => {
+            letters(0)
+          }, 1.7)
+      } else if (intro && html.classList.contains('nb-intro')) {
+        // JavaScript came late: the CSS intro is running and lifts at about 2.5 s
+        letters(Math.max(0.1, 2.4 - performance.now() / 1000))
+      } else {
+        letters(0.1)
+      }
 
       // 3. hero title greys and shrinks, the video grows to the front
       const hero = document.querySelector('[data-hero]')
@@ -165,6 +215,7 @@ export function Motion() {
       }
 
       return () => {
+        html.classList.remove('nb-intro-js')
         root.classList.remove('v2-motion')
         if (raf) gsap.ticker.remove(raf)
         if (decay) gsap.ticker.remove(decay)

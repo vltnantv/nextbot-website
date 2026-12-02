@@ -3,11 +3,11 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { LogoMark } from '@/components/brand/LogoMark'
 import { DICT } from '@/lib/v2/dict'
 import { SITE, localePath, switchPath, type Lang } from '@/lib/v2/site'
+import { Logo } from './Logo'
 
-// Sticky bar: white square (opens the menu) left, „NB.“ centre, contact button right.
+// Sticky bar: white square menu button (two lines, a cross when open) left, the logo centre, contact button right.
 // The menu holds Решения, Продукти, Проекти, Цени, Вход and the EN/БГ switch.
 export function Nav({ lang }: { lang: Lang }) {
   const t = DICT[lang].nav
@@ -43,10 +43,16 @@ export function Nav({ lang }: { lang: Lang }) {
           aria-label={open ? t.close : t.menu}
           onClick={() => setOpen((o) => !o)}
         >
-          {open ? <span aria-hidden="true">×</span> : <LogoMark size={26} />}
+          <span className="v2-burger" aria-hidden="true">
+            <span />
+            <span />
+          </span>
         </button>
         <Link href={home} className="v2-nav-mid" aria-label={`NextBot — ${t.home}`}>
-          NB.
+          {/* the intro logo lands exactly on this element (Motion.tsx, FLIP) */}
+          <span className="v2-nav-logo" data-nav-logo="">
+            <Logo size={34} />
+          </span>
         </Link>
         <a href={href('#kontakt')} className="v2-btn v2-nav-right" onClick={() => setOpen(false)}>
           {t.contact}
