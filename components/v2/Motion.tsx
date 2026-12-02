@@ -71,6 +71,7 @@ export function Motion() {
       gsap.utils.toArray<HTMLElement>('[data-anim="lines"]').forEach((el) => {
         SplitText.create(el, {
           type: 'lines',
+          aria: 'hidden', // hidden copy for screen readers; aria-label on <p> is not allowed
           mask: 'lines',
           autoSplit: true,
           onSplit: (self) =>
@@ -89,6 +90,7 @@ export function Motion() {
       gsap.utils.toArray<HTMLElement>('[data-anim="words"]').forEach((el) => {
         SplitText.create(el, {
           type: 'words',
+          aria: 'hidden',
           autoSplit: true,
           onSplit: (self) =>
             gsap.fromTo(
