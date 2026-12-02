@@ -433,8 +433,6 @@ export interface Enquiry {
   problem: string
   lang: string
   page: string
-  /** false when it could not be saved to Тефтер as well */
-  savedInCore: boolean
 }
 
 /** Values must already be HTML-escaped by the route. */
@@ -453,8 +451,6 @@ export async function sendEnquiryNotification(data: Enquiry) {
           ${infoRow('Проблем', data.problem.replace(/\n/g, '<br />'))}
           ${divider()}
           ${infoRow('Страница', `${data.page} (${data.lang.toUpperCase()})`)}
-          ${divider()}
-          ${infoRow('В Тефтер', data.savedInCore ? 'Да, като нов клиент' : 'Не (само този имейл)')}
         </table>
       </td>
     `),

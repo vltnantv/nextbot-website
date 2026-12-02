@@ -1,11 +1,10 @@
 import { NextResponse } from 'next/server'
 import { sendEnquiryNotification } from '@/lib/email'
 import { FORM_DOWN } from '@/lib/company'
-import { getAdminSupabase } from '@/lib/supabase/admin'
 
 // v2 homepage form (REDESIGN-V2.md §11): name and company, phone, problem, consent.
-// Every enquiry goes to two places: an email to NOTIFICATION_EMAIL (Resend) and, when the Supabase keys
-// are set, a new lead in CORE (status „Нов“). The visitor sees success only if at least one of them worked.
+// Every enquiry goes by email to NOTIFICATION_EMAIL (Resend). The visitor sees success only if the email was sent.
+// Saving to CORE is left out for now (decision of 2026-12-02): CORE takes leads only through its own API.
 
 const MAX_PER_HOUR = 5
 const hits = new Map<string, number[]>()
@@ -50,31 +49,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: FORM_DOWN }, { status: 429 })
   }
 
-  // 1. CORE: a new lead, if the database is configured
-  let savedInCore = false
-  const db = getAdminSupabase()
-  if (db) {
-    const { error } = await db.from('leads').insert({
-      name,
-      phone,
-      status: 'new',
-      source: 'web',
-      notes: `Запитване от сайта (${page}, ${lang.toUpperCase()}):\n${problem}`,
-    })
-    if (error) console.error('Enquiry not saved in CORE:', error.message)
-    else savedInCore = true
-  }
-
-  // 2. email
-  let emailed = false
+  // email
   try {
-    await sendEnquiryNotification({ name: escape(name), phone: escape(phone), problem: escape(problem), lang, page: escape(page), savedInCore })
-    emailed = true
+    await sendEnquiryNotification({ name: escape(name), phone: escape(phone), problem: escape(problem), lang, page: escape(page) })
   } catch (err) {
     console.error('Enquiry email failed:', err)
-  }
-
-  if (!emailed && !savedInCore) {
     return NextResponse.json({ error: FORM_DOWN }, { status: 503 })
   }
   return NextResponse.json({ success: true })
