@@ -40,16 +40,10 @@ export const MEDIA = {
   heroVideo: null as string | null,
   /** 4:5 */
   behindVideo: null as string | null,
-  /** product cards (4:5): 834×1112 (3:4) videos, cropped with object-fit: cover; played only while on screen */
+  /** product cards: static mockups 1200×1500 (4:5), object-fit: cover, parallax and hover zoom */
   products: {
-    core: '/v2/products/tefter.mp4' as string | null,
-    neo: '/v2/products/retseptsia.mp4' as string | null,
-    echo: '/v2/products/zvezdi.mp4' as string | null,
-  },
-  /** first frames of the product videos: shown before playing and instead of it with prefers-reduced-motion */
-  productPosters: {
-    core: '/v2/products/tefter-poster.webp',
-    neo: '/v2/products/retseptsia-poster.webp',
-    echo: '/v2/products/zvezdi-poster.webp',
+    core: '/v2/products/tefter-mockup.webp' as string | null,
+    neo: '/v2/products/retseptsia-mockup.webp' as string | null,
+    echo: '/v2/products/zvezdi-mockup.webp' as string | null,
   },
 }
