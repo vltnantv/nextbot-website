@@ -11,7 +11,7 @@ import Lenis from 'lenis'
 //   data-anim="words"  big paragraph lights up word by word while scrolling
 //   data-anim="rise"   huge title comes out of its mask (.v2-mask) from below
 //   data-parallax      media moves ±40 px
-//   data-hero-title / data-hero-video, data-step, data-marquee, data-giant
+//   data-hero-title, data-step, data-marquee, data-giant
 // The server renders everything visible; animations only start here. With prefers-reduced-motion
 // nothing runs, Lenis is off and everything stays as rendered.
 
@@ -101,7 +101,7 @@ export function Motion() {
         letters(0.1)
       }
 
-      // 3. hero title greys and shrinks, the video grows to the front
+      // 3. hero title greys and shrinks while scrolling down
       const hero = document.querySelector('[data-hero]')
       if (hero) {
         gsap.to('[data-hero-title]', {
@@ -110,11 +110,6 @@ export function Motion() {
           ease: 'none',
           scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
         })
-        gsap.fromTo(
-          '[data-hero-video]',
-          { scale: 0.85 },
-          { scale: 1, ease: 'none', scrollTrigger: { trigger: '[data-hero-video]', start: 'top bottom', end: 'top 15%', scrub: true } },
-        )
       }
 
       // 4. text line by line

@@ -1,38 +1,8 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { DICT } from '@/lib/v2/dict'
 import { PRODUCT_NAMES, SITE, type Lang } from '@/lib/v2/site'
-
-/** Hero 16:9 video with a sound button; a labelled placeholder until the real file exists. */
-export function HeroVideo({ lang, src }: { lang: Lang; src: string | null }) {
-  const t = DICT[lang].hero
-  const ref = useRef<HTMLVideoElement>(null)
-  const [muted, setMuted] = useState(true)
-  return (
-    <div className="v2-hero-video v2-media" data-hero-video="">
-      {src ? (
-        <>
-          <video ref={ref} src={src} autoPlay muted loop playsInline preload="metadata" aria-label={t.video} />
-          <button
-            type="button"
-            className="v2-btn v2-sound"
-            aria-pressed={!muted}
-            onClick={() => {
-              if (!ref.current) return
-              ref.current.muted = !muted
-              setMuted(!muted)
-            }}
-          >
-            {muted ? t.soundOn : t.soundOff}
-          </button>
-        </>
-      ) : (
-        <div className="v2-ph">{t.video}</div>
-      )}
-    </div>
-  )
-}
 
 /** ПРОБЛЕМИ: six rows; a click opens the solution and the product. (+) turns into (—). */
 export function Problems({ lang }: { lang: Lang }) {

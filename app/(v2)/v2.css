@@ -412,17 +412,6 @@ html.nb-intro-js .v2-intro [data-logo-arrow] {
   letter-spacing: 0.02em;
   color: var(--v2-muted);
 }
-.v2-hero-video {
-  margin-top: clamp(24px, 4vw, 56px);
-  aspect-ratio: 16 / 9;
-  transform-origin: 50% 0;
-}
-.v2-sound {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
-  z-index: 2;
-}
 
 /* ─── Statement ─── */
 .v2-statement {

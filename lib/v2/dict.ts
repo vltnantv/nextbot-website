@@ -28,9 +28,6 @@ const bg = {
     left: '(СОФТУЕРНА',
     right: 'КОМПАНИЯ)',
     meta: 'СОФИЯ, БЪЛГАРИЯ · СОФТУЕР ПО ПОРЪЧКА · ОТ 2026',
-    video: '[ВИДЕО: ТЕФТЕР, РЕЦЕПЦИЯ И ЗВЕЗДИ В РЕАЛНА РАБОТА]',
-    soundOn: 'Пусни звука',
-    soundOff: 'Спри звука',
   },
   statement: {
     title: 'Софтуер за седмици, не за месеци.',
@@ -185,9 +182,6 @@ const en: Dict = {
     left: '(SOFTWARE',
     right: 'COMPANY)',
     meta: 'SOFIA, BULGARIA · CUSTOM SOFTWARE · SINCE 2026',
-    video: '[VIDEO: TEFTER, RETSEPTSIA AND ZVEZDI AT WORK]',
-    soundOn: 'Turn sound on',
-    soundOff: 'Turn sound off',
   },
   statement: {
     title: 'Software in weeks, not months.',

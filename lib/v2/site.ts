@@ -36,8 +36,6 @@ export const PRODUCT_NAMES = {
 
 /** Real media. null shows a labelled placeholder; put files in /public and the path here. */
 export const MEDIA = {
-  /** 16:9, autoplay muted loop */
-  heroVideo: null as string | null,
   /** 4:5 */
   behindVideo: null as string | null,
   /** product cards: static mockups 1200×1500 (4:5), object-fit: cover, parallax and hover zoom */

@@ -4,7 +4,7 @@ import { CORE_EXTRA_SEAT, ECHO_ADDON, PLANS, PRO_FROM, eur } from '@/lib/prices'
 import { PROJECTS } from '@/lib/v2/projects'
 import { DICT } from '@/lib/v2/dict'
 import { MEDIA, PRODUCT_NAMES, SITE, localePath, type Lang } from '@/lib/v2/site'
-import { ContactForm, HeroVideo, Problems } from './client'
+import { ContactForm, Problems } from './client'
 import { Huge, Media } from './parts'
 import { Logo } from './Logo'
 
@@ -47,7 +47,6 @@ export function Hero({ lang }: { lang: Lang }) {
         ))}
       </h1>
       <p className="v2-hero-meta">{t.meta}</p>
-      <HeroVideo lang={lang} src={MEDIA.heroVideo} />
     </section>
   )
 }
