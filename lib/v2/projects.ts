@@ -22,32 +22,47 @@ export type Project = {
   result: Localized
 }
 
-const TODO: Localized = { bg: '[ПОПЪЛНИ]', en: '[TO FILL IN]' }
-
 export const PROJECTS: Project[] = [
   {
+    // slug kept from the first version, so links already shared keep working
     slug: 'sistema-za-prodazhbi-avtokashta',
-    name: { bg: 'Система за продажби — автокъща, София', en: 'Sales system — car dealership, Sofia' },
+    name: { bg: '7 Карс — система за продажби', en: '7 Cars — sales system' },
     year: 2026,
-    description: { bg: '[КРАТКО ОПИСАНИЕ НА ПРОЕКТА]', en: '[SHORT PROJECT DESCRIPTION]' },
-    image: '/v2/projects/7cars.webp',
+    description: {
+      bg: 'Вътрешна система за запитвания и продажби на автокъща',
+      en: 'Internal enquiry and sales system for a car dealership',
+    },
+    // ?v=2: the file was replaced; the query makes browsers and the image cache fetch the new one
+    image: '/v2/projects/7cars.webp?v=2',
     imageLabel: { bg: '[МОКЪП: ЛАПТОП В АВТОКЪЩА]', en: '[MOCKUP: LAPTOP AT THE DEALERSHIP]' },
     link: null,
-    problem: TODO,
-    solution: TODO,
-    result: TODO,
+    problem: {
+      bg: 'Запитванията идваха от сайта, телефона и социалните мрежи и се губеха в няколко таблици. Собственикът не виждаше кой продавач какво прави.',
+      en: 'Enquiries came in from the website, the phone and social media and got lost across several spreadsheets. The owner could not see which salesperson was doing what.',
+    },
+    solution: {
+      bg: 'Собствена система: всяко запитване влиза автоматично, разпределя се към продавач и се следи по етапи, с роли, права и двуфакторен вход.',
+      en: 'A custom system: every enquiry comes in automatically, is assigned to a salesperson and is tracked by stage, with roles, permissions and two-factor sign-in.',
+    },
+    result: { bg: 'Пусната и предадена на екипа на 7 Карс.', en: 'Launched and handed over to the 7 Cars team.' },
   },
   {
     slug: 'premium-rali-klub',
-    name: { bg: 'Премиум Рали Клуб — приложение', en: 'Premium Rally Club — app' },
+    name: { bg: 'Премиум Рали — социална мрежа за коли', en: 'Premium Rally — social network for cars' },
     year: 2026,
-    description: { bg: '[КРАТКО ОПИСАНИЕ НА ПРОЕКТА]', en: '[SHORT PROJECT DESCRIPTION]' },
-    image: null,
+    description: { bg: 'Приложение за автомобилен клуб и споттъри', en: 'App for a car club and spotters' },
+    image: '/v2/projects/premium-rally.webp',
     imageLabel: { bg: '[МОКЪП: ТЕЛЕФОН С ПРИЛОЖЕНИЕТО]', en: '[MOCKUP: PHONE WITH THE APP]' },
     link: null,
-    problem: TODO,
-    solution: TODO,
-    result: TODO,
+    problem: {
+      bg: 'Клубът искаше собствено място за снимки, коли и събития, вместо всичко да е разпиляно в Instagram и групи.',
+      en: 'The club wanted a place of its own for photos, cars and events, instead of everything being scattered across Instagram and group chats.',
+    },
+    solution: {
+      bg: 'Приложение с фийд на цял екран, постове от споттъри с маркировка, навигация отдолу и черно-червената визия на клуба.',
+      en: "An app with a full-screen feed, tagged posts from spotters, bottom navigation and the club's black-and-red look.",
+    },
+    result: { bg: 'В разработка, 2026.', en: 'In development, 2026.' },
   },
 ]
 

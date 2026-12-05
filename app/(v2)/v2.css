@@ -159,7 +159,9 @@ html:has(.v2) body {
 }
 .v2-media > .v2-media-inner {
   position: absolute;
-  inset: -40px 0;
+  /* 2.5% extra above and below = 1.05× the card height: the image (object-fit: cover) is enlarged
+     at most 1.05× for the parallax, so mockups are not cut at the edges */
+  inset: -2.5% 0;
 }
 .v2-zoom {
   width: 100%;

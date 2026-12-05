@@ -40,7 +40,7 @@ export const MEDIA = {
   behindVideo: null as string | null,
   /** product cards: static mockups 1200×1500 (4:5), object-fit: cover, parallax and hover zoom */
   products: {
-    core: '/v2/products/tefter-mockup.webp' as string | null,
+    core: '/v2/products/tefter-mockup.webp?v=2' as string | null, // ?v=2: file replaced, skip old caches
     neo: '/v2/products/retseptsia-mockup.webp' as string | null,
     echo: '/v2/products/zvezdi-mockup.webp' as string | null,
   },

@@ -10,7 +10,7 @@ import Lenis from 'lenis'
 //   data-anim="lines"  text rises line by line from a mask
 //   data-anim="words"  big paragraph lights up word by word while scrolling
 //   data-anim="rise"   huge title comes out of its mask (.v2-mask) from below
-//   data-parallax      media moves ±40 px
+//   data-parallax      media moves by ±2.5% of its card (max 1.05× enlargement)
 //   data-hero-title, data-step, data-marquee, data-giant
 // The server renders everything visible; animations only start here. With prefers-reduced-motion
 // nothing runs, Lenis is off and everything stays as rendered.
@@ -166,12 +166,18 @@ export function Motion() {
         ScrollTrigger.create({ trigger: el, start: 'top 55%', end: 'bottom 45%', toggleClass: 'is-active' })
       })
 
-      // 7. parallax on mockups
+      // 7. parallax on mockups: moves by the 2.5% extra the CSS gives above and below (max 1.05× enlargement)
       gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((el) => {
+        const card = el.parentElement ?? el
+        const shift = () => card.offsetHeight * 0.025
         gsap.fromTo(
           el,
-          { y: -40 },
-          { y: 40, ease: 'none', scrollTrigger: { trigger: el.parentElement ?? el, start: 'top bottom', end: 'bottom top', scrub: true } },
+          { y: () => -shift() },
+          {
+            y: () => shift(),
+            ease: 'none',
+            scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true },
+          },
         )
       })
 
