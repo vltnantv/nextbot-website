@@ -30,7 +30,7 @@ export const PROJECTS: Project[] = [
     name: { bg: 'Система за продажби — автокъща, София', en: 'Sales system — car dealership, Sofia' },
     year: 2026,
     description: { bg: '[КРАТКО ОПИСАНИЕ НА ПРОЕКТА]', en: '[SHORT PROJECT DESCRIPTION]' },
-    image: null,
+    image: '/v2/projects/7cars.webp',
     imageLabel: { bg: '[МОКЪП: ЛАПТОП В АВТОКЪЩА]', en: '[MOCKUP: LAPTOP AT THE DEALERSHIP]' },
     link: null,
     problem: TODO,
