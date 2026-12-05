@@ -20,6 +20,7 @@ export function Media({
   priority,
   parallax = true,
   alt = '',
+  sizes = '(min-width: 900px) 50vw, 100vw',
 }: {
   src: string | null
   label: string
@@ -27,6 +28,8 @@ export function Media({
   priority?: boolean
   parallax?: boolean
   alt?: string
+  /** next/image sizes: how wide the image is shown, so the browser picks a small enough file */
+  sizes?: string
 }) {
   const isVideo = !!src && /\.(mp4|webm|mov)$/i.test(src)
   return (
@@ -38,7 +41,7 @@ export function Media({
           ) : isVideo ? (
             <video src={src} autoPlay muted loop playsInline aria-label={alt || label} />
           ) : (
-            <Image src={src} alt={alt} fill sizes="(min-width: 900px) 50vw, 100vw" priority={priority} />
+            <Image src={src} alt={alt} fill sizes={sizes} priority={priority} />
           )}
         </div>
       </div>

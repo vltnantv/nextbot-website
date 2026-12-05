@@ -41,5 +41,5 @@ export const MEDIA = {
   /** 4:5 */
   behindVideo: null as string | null,
   /** 4:5 product mockups */
-  products: { core: null as string | null, neo: null as string | null, echo: null as string | null },
+  products: { core: '/v2/products/tefter-mockup.webp' as string | null, neo: null as string | null, echo: null as string | null },
 }

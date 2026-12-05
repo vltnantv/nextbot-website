@@ -102,7 +102,13 @@ export function Products({ lang }: { lang: Lang }) {
       <ul className="v2-grid-3" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
         {items.map(({ key, price }) => (
           <li key={key}>
-            <Media src={MEDIA.products[key]} label={t.items[key].mock} ratio="4 / 5" alt={PRODUCT_NAMES[key][lang]} />
+            <Media
+              src={MEDIA.products[key]}
+              label={t.items[key].mock}
+              ratio="4 / 5"
+              alt={(t.items[key] as { alt?: string }).alt ?? PRODUCT_NAMES[key][lang]}
+              sizes="(min-width: 900px) 33vw, 100vw"
+            />
             <div className="v2-item-meta">
               <h3 style={{ margin: 0, font: 'inherit' }}>{PRODUCT_NAMES[key][lang]}</h3>
               <span className="v2-muted" style={{ fontSize: 15, fontWeight: 600, letterSpacing: 0 }}>

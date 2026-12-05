@@ -78,7 +78,7 @@ const bg = {
   products: {
     title: 'ПРОДУКТИ',
     items: {
-      core: { slogan: 'Тефтерът на бизнеса ви, но дигитален.', mock: '[МОКЪП: ТЕФТЕР НА ТЕЛЕФОН]' },
+      core: { slogan: 'Тефтерът на бизнеса ви, но дигитален.', mock: '[МОКЪП: ТЕФТЕР НА ТЕЛЕФОН]', alt: 'Тефтер — табло с клиенти по етапи' },
       neo: { slogan: 'Рецепция, която вдига на всеки, дори когато вие не можете.', mock: '[МОКЪП: РЕЦЕПЦИЯ НА ТЕЛЕФОН]' },
       echo: { slogan: 'Напомня на клиентите и им иска ревю. Повече звезди в Google.', mock: '[МОКЪП: ЗВЕЗДИ НА ТЕЛЕФОН]' },
     },
@@ -235,7 +235,7 @@ const en: Dict = {
   products: {
     title: 'PRODUCTS',
     items: {
-      core: { slogan: 'Your business notebook, gone digital.', mock: '[MOCKUP: TEFTER ON A PHONE]' },
+      core: { slogan: 'Your business notebook, gone digital.', mock: '[MOCKUP: TEFTER ON A PHONE]', alt: 'Tefter — client board by stage' },
       neo: { slogan: 'A front desk that answers everyone, even when you can’t.', mock: '[MOCKUP: RETSEPTSIA ON A PHONE]' },
       echo: { slogan: 'Reminds your clients and asks for a review. More stars on Google.', mock: '[MOCKUP: ZVEZDI ON A PHONE]' },
     },
