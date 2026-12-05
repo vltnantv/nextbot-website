@@ -104,6 +104,7 @@ export function Products({ lang }: { lang: Lang }) {
           <li key={key}>
             <Media
               src={MEDIA.products[key]}
+              poster={MEDIA.productPosters[key]}
               label={t.items[key].mock}
               ratio="4 / 5"
               alt={(t.items[key] as { alt?: string }).alt ?? PRODUCT_NAMES[key][lang]}
