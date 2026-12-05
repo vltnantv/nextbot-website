@@ -35,7 +35,7 @@ export function Media({
   /** video only: image shown before it plays (and instead of it with reduced motion) */
   poster?: string
 }) {
-  const isVideo = !!src && /\.(mp4|webm|mov)$/i.test(src)
+  const isVideo = !!src && /\.(mp4|webm|mov)(\?|$)/i.test(src)
   return (
     <div className="v2-media" style={{ aspectRatio: ratio }}>
       <div className="v2-media-inner" data-parallax={parallax ? '' : undefined}>

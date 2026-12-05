@@ -121,6 +121,7 @@ const bg = {
   },
   behind: {
     video: '[ТАЙМЛАПС: КАК СЕ СТРОИ СИСТЕМА ЗА КЛИЕНТ]',
+    videoAlt: 'Зад кода: от няколко реда код до ново запитване в Тефтер',
     title: 'Зад кода.',
     p1: 'Не караме екипа ви да се учи на нова програма. Гледаме как минава денят ви и правим системата около него: същите стъпки, същите думи, по-малко писане.',
     p2: 'Сигурността е включена от първия ден: вход с 2FA, роли за всеки в екипа и всяка фирма вижда само своите данни.',
@@ -275,6 +276,7 @@ const en: Dict = {
   },
   behind: {
     video: '[TIMELAPSE: BUILDING A SYSTEM FOR A CLIENT]',
+    videoAlt: 'Behind the code: from a few lines of code to a new enquiry in Tefter',
     title: 'Behind the code.',
     p1: 'We don’t make your team learn a new program. We watch how your day goes and build the system around it: the same steps, the same words, less typing.',
     p2: 'Security is there from day one: 2FA sign-in, roles for everyone on the team, and each company sees only its own data.',

@@ -249,7 +249,7 @@ export function BehindCode({ lang }: { lang: Lang }) {
   const t = DICT[lang].behind
   return (
     <section className="v2-section v2-wrap v2-behind" aria-labelledby="zad-koda">
-      <Media src={MEDIA.behindVideo} label={t.video} ratio="4 / 5" alt={t.video} />
+      <Media src={MEDIA.behindVideo} poster={MEDIA.behindPoster} label={t.video} ratio="4 / 5" alt={t.videoAlt} />
       <div className="v2-behind-text">
         <h2 className="v2-h2" id="zad-koda" data-anim="lines">
           {t.title}
