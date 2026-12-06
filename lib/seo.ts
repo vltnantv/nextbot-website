@@ -6,7 +6,12 @@ import type { Metadata } from 'next'
 
 export const SITE_URL = 'https://www.nextbot.me'
 export const SITE_NAME = 'NextBot'
-export const OG_IMAGE = { url: '/og.png', width: 1200, height: 630, alt: 'NextBot — Изграждаме софтуера, с който бизнесът ви работи всеки ден.' }
+/** Share images (1200×630): BG for /bg and the Bulgarian pages, EN for the English pages. */
+export const OG_IMAGES = {
+  bg: { url: '/v2/og/og-bg.jpg', width: 1200, height: 630, alt: 'NextBot — Софтуер за седмици, не за месеци' },
+  en: { url: '/v2/og/og-en.jpg', width: 1200, height: 630, alt: 'NextBot — Software in weeks, not months' },
+} as const
+export const OG_IMAGE = OG_IMAGES.bg
 
 /** Public pages that go into sitemap.xml (no /vatreshno, no legal pages while they are „В подготовка“). */
 export const PUBLIC_PAGES = [
@@ -50,7 +55,7 @@ export function pageMeta({ title, description, path, noindex = false }: { title:
       type: 'website',
       images: [OG_IMAGE],
     },
-    twitter: { card: 'summary_large_image', title, description, images: [OG_IMAGE.url] },
+    twitter: { card: 'summary_large_image', title, description, images: [OG_IMAGE] },
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
   }
 }

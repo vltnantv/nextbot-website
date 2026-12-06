@@ -46,7 +46,23 @@ export function Hero({ lang }: { lang: Lang }) {
           </span>
         ))}
       </h1>
-      <p className="v2-hero-meta">{t.meta}</p>
+      {/* right under the title: what we do and the two ways in; the whole hero fits the first screen */}
+      <div className="v2-hero-body">
+        <h2 className="v2-hero-lead">{t.lead}</h2>
+        <p className="v2-hero-sub">{t.sub}</p>
+        <div className="v2-hero-ctas">
+          <a href="#kontakt" className="v2-btn">
+            {t.ctaPrimary}
+          </a>
+          <a href="#produkti" className="v2-btn v2-btn-outline">
+            {t.ctaSecondary}
+          </a>
+        </div>
+      </div>
+      <div className="v2-hero-foot">
+        <p>{t.meta}</p>
+        <p>{t.trust}</p>
+      </div>
     </section>
   )
 }
@@ -55,10 +71,10 @@ export function Statement({ lang }: { lang: Lang }) {
   const t = DICT[lang].statement
   return (
     <section className="v2-section v2-wrap v2-statement" aria-labelledby="za-nas">
-      <h2 className="v2-h2" id="za-nas" data-anim="lines">
-        {t.title}
+      {/* the headline „Софтуер за седмици…“ now lives in the hero; this section starts with its label */}
+      <h2 className="v2-label" id="za-nas" style={{ margin: 0 }}>
+        {t.label}
       </h2>
-      <p className="v2-label">{t.label}</p>
       <div className="v2-statement-body">
         <p className="v2-big-p" data-anim="words">
           {t.p1}

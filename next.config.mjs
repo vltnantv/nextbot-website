@@ -47,6 +47,14 @@ const nextConfig = {
         { source: `${source}/:path*`, destination: "/", permanent: false },
       ]),
       ...moved.map(([source, destination]) => ({ source, destination, permanent: true })),
+      // project pages renamed to the brand names (EN and BG)
+      ...[
+        ["sistema-za-prodazhbi-avtokashta", "7-cars"],
+        ["premium-rali-klub", "premium-rally"],
+      ].flatMap(([from, to]) => [
+        { source: `/proekti/${from}`, destination: `/proekti/${to}`, permanent: true },
+        { source: `/bg/proekti/${from}`, destination: `/bg/proekti/${to}`, permanent: true },
+      ]),
     ];
   },
 };

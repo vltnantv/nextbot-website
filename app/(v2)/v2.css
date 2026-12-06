@@ -381,7 +381,13 @@ html.nb-intro-js .v2-intro [data-logo-arrow] {
 
 /* ─── Hero ─── */
 .v2-hero {
-  padding-top: 92px;
+  /* the whole hero (title, lead, buttons, bottom line) fits the first screen */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: 80px;
+  padding-bottom: 20px;
 }
 .v2-hero-top {
   display: flex;
@@ -407,12 +413,56 @@ html.nb-intro-js .v2-intro [data-logo-arrow] {
 .js .v2-hero-title .ch {
   transform: translateY(105%);
 }
-.v2-hero-meta {
-  margin-top: 18px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+.v2-hero-body {
+  display: grid;
+  justify-items: start;
+  gap: clamp(12px, 1.6vw, 20px);
+  margin-top: clamp(14px, 2vw, 28px);
+}
+.v2-hero-lead {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(30px, 4.4vw, 68px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.v2-hero-sub {
+  margin: 0;
+  max-width: 46ch;
+  font-size: clamp(16px, 1.35vw, 20px);
+  line-height: 1.4;
   color: var(--v2-muted);
+}
+.v2-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+/* secondary button: white frame on black, fills white on hover */
+.v2-btn-outline {
+  background: transparent;
+  color: var(--v2-fg) !important;
+}
+.v2-btn-outline:hover {
+  background: var(--v2-fg);
+  color: var(--v2-bg) !important;
+}
+.v2-hero-foot {
+  margin-top: auto;
+  padding-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 24px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--v2-muted);
+}
+.v2-hero-foot p {
+  margin: 0;
 }
 
 /* ─── Statement ─── */

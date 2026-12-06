@@ -36,13 +36,13 @@ export const PRODUCT_NAMES = {
 
 /** Real media. null shows a labelled placeholder; put files in /public and the path here. */
 export const MEDIA = {
-  /** „Зад кода“ (4:5): plays only while on screen; ?v=2: files replaced, skip old caches */
-  behindVideo: '/v2/behind/behind.mp4?v=2' as string | null,
-  behindPoster: '/v2/behind/poster.webp?v=2',
+  /** „Зад кода“ (4:5): plays only while on screen; ?v=3: files replaced, skip old caches */
+  behindVideo: '/v2/behind/behind.mp4?v=3' as string | null,
+  behindPoster: '/v2/behind/poster.webp?v=3',
   /** product cards: static mockups 1200×1500 (4:5), object-fit: cover, parallax and hover zoom */
   products: {
     core: '/v2/products/tefter-mockup.webp?v=3' as string | null, // ?v=N: raise when a file is replaced, skips old caches
-    neo: '/v2/products/retseptsia-mockup.webp?v=3' as string | null,
+    neo: '/v2/products/retseptsia-mockup.webp?v=4' as string | null,
     echo: '/v2/products/zvezdi-mockup.webp?v=3' as string | null,
   },
 }

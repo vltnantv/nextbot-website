@@ -6,6 +6,7 @@ import { ScrollObserver } from "@/components/ScrollObserver";
 import { HydrationMark } from "@/components/motion/HydrationMark";
 import "@/styles/tokens.css";
 import "./globals.css";
+import { OG_IMAGES } from "@/lib/seo";
 
 // BRAND.md: Geologica 600 for headings, Onest 400/500 for text, Cyrillic subset.
 const geologica = Geologica({
@@ -58,14 +59,14 @@ export const metadata: Metadata = {
     url: "https://www.nextbot.me",
     siteName: "NextBot",
     locale: "bg_BG",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "NextBot — Изграждаме софтуера, с който бизнесът ви работи всеки ден." }],
+    images: [OG_IMAGES.bg],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "NextBot — Софтуер за бизнеса",
     description: "Софтуерна компания от София. Тефтер за клиенти и продажби, Рецепция — асистент за запитвания, Звезди напомняния, плюс сайтове, системи и приложения по поръчка.",
-    images: ["/og.png"],
+    images: [OG_IMAGES.bg],
   },
   robots: { index: true, follow: true },
 };

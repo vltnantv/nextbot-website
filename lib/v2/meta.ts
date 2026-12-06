@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { OG_IMAGE } from '@/lib/seo'
+import { OG_IMAGES } from '@/lib/seo'
 import { localePath, type Lang } from './site'
 
 /** Metadata of a v2 page with hreflang links between the EN and BG versions. */
@@ -18,9 +18,9 @@ export function v2Meta({ lang, path, title, description }: { lang: Lang; path: s
       url,
       siteName: 'NextBot',
       locale: lang === 'bg' ? 'bg_BG' : 'en_GB',
-      images: [OG_IMAGE],
+      images: [OG_IMAGES[lang]],
       type: 'website',
     },
-    twitter: { card: 'summary_large_image', title, description, images: [OG_IMAGE.url] },
+    twitter: { card: 'summary_large_image', title, description, images: [OG_IMAGES[lang]] },
   }
 }

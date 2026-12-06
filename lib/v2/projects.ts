@@ -24,16 +24,16 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
-    // slug kept from the first version, so links already shared keep working
-    slug: 'sistema-za-prodazhbi-avtokashta',
-    name: { bg: '7 Карс — система за продажби', en: '7 Cars — sales system' },
+    // old address /proekti/sistema-za-prodazhbi-avtokashta redirects here (next.config.mjs)
+    slug: '7-cars',
+    name: { bg: '7 Cars — система за продажби', en: '7 Cars — sales system' },
     year: 2026,
     description: {
       bg: 'Вътрешна система за запитвания и продажби на автокъща',
       en: 'Internal enquiry and sales system for a car dealership',
     },
-    // ?v=2: the file was replaced; the query makes browsers and the image cache fetch the new one
-    image: '/v2/projects/7cars.webp?v=2',
+    // ?v=N: raise when the file is replaced; the query makes browsers and the image cache fetch the new one
+    image: '/v2/projects/7cars.webp?v=3',
     imageLabel: { bg: '[МОКЪП: ЛАПТОП В АВТОКЪЩА]', en: '[MOCKUP: LAPTOP AT THE DEALERSHIP]' },
     link: null,
     problem: {
@@ -44,14 +44,15 @@ export const PROJECTS: Project[] = [
       bg: 'Собствена система: всяко запитване влиза автоматично, разпределя се към продавач и се следи по етапи, с роли, права и двуфакторен вход.',
       en: 'A custom system: every enquiry comes in automatically, is assigned to a salesperson and is tracked by stage, with roles, permissions and two-factor sign-in.',
     },
-    result: { bg: 'Пусната и предадена на екипа на 7 Карс.', en: 'Launched and handed over to the 7 Cars team.' },
+    result: { bg: 'Пусната и предадена на екипа на 7 Cars.', en: 'Launched and handed over to the 7 Cars team.' },
   },
   {
-    slug: 'premium-rali-klub',
-    name: { bg: 'Премиум Рали — социална мрежа за коли', en: 'Premium Rally — social network for cars' },
+    // old address /proekti/premium-rali-klub redirects here (next.config.mjs)
+    slug: 'premium-rally',
+    name: { bg: 'Premium Rally — социална мрежа за коли', en: 'Premium Rally — social network for cars' },
     year: 2026,
     description: { bg: 'Приложение за автомобилен клуб и споттъри', en: 'App for a car club and spotters' },
-    image: '/v2/projects/premium-rally.webp',
+    image: '/v2/projects/premium-rally.webp?v=4',
     imageLabel: { bg: '[МОКЪП: ТЕЛЕФОН С ПРИЛОЖЕНИЕТО]', en: '[MOCKUP: PHONE WITH THE APP]' },
     link: null,
     problem: {
