@@ -53,7 +53,8 @@ html:has(.v2) body {
   padding-inline: var(--v2-gutter);
 }
 .v2-section {
-  padding-block: clamp(80px, 12vw, 180px);
+  /* ~40% less than before (80–180px), so sections do not leave a screen of empty black between them */
+  padding-block: clamp(48px, 7.2vw, 108px);
 }
 .v2-line {
   border-top: 1px solid var(--v2-line);
@@ -188,10 +189,8 @@ html:has(.v2) body {
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   padding: 14px var(--v2-gutter);
-  mix-blend-mode: difference;
-}
-.v2-nav-open .v2-nav {
-  mix-blend-mode: normal;
+  /* solid black, so the content never shows through the bar while scrolling */
+  background: var(--v2-bg);
 }
 .v2-square {
   width: 44px;
@@ -635,8 +634,9 @@ html.nb-intro-js .v2-intro [data-logo-arrow] {
   padding-block: 1vw;
 }
 @media (min-width: 900px) {
+  /* minmax(0, …): a long word („ПОДДРЪЖКА“) may not push the text out of the container */
   .v2-step {
-    grid-template-columns: 1fr 30ch;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26ch);
   }
 }
 .v2-step-word {
@@ -647,6 +647,12 @@ html.nb-intro-js .v2-intro [data-logo-arrow] {
   margin: 0;
   color: var(--v2-fg);
   transition: color 0.35s;
+}
+@media (min-width: 900px) {
+  /* next to the text the word gets less room: small enough that the longest word still fits its column */
+  .v2-step-word {
+    font-size: clamp(48px, 9.5vw, 200px);
+  }
 }
 .v2-step-text {
   margin: 0;
