@@ -7,6 +7,9 @@ export const COMPANY = {
   phone: "+359 894 288 119",
   /** Viber on the same number (confirmed by Valentin). null would hide the Viber links. */
   viber: "+359 894 288 119" as string | null,
+  /** social profiles: footer links and Organization sameAs (app/layout.tsx) */
+  instagram: "https://www.instagram.com/nextbot.me/",
+  threads: "https://www.threads.com/@nextbot.me",
 };
 
 export const telHref = (phone: string) => `tel:${phone.replace(/\s/g, "")}`;

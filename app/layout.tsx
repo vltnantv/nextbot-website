@@ -94,7 +94,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            // schema.org Organization: name, site, phone, email - no company name, ЕИК or address yet
+            // schema.org Organization: name, site, phone, email, social profiles - no company name, ЕИК or address yet
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
@@ -103,6 +103,7 @@ export default function RootLayout({
               logo: "https://www.nextbot.me/logo-icon.png",
               telephone: COMPANY.phone.replace(/\s/g, ""),
               email: COMPANY.email,
+              sameAs: [COMPANY.instagram, COMPANY.threads],
               contactPoint: {
                 "@type": "ContactPoint",
                 telephone: COMPANY.phone.replace(/\s/g, ""),

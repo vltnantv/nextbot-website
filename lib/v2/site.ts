@@ -19,9 +19,9 @@ export const SITE = {
   demo: '/demo',
   email: COMPANY.email,
   phone: COMPANY.phone,
-  /** [ПОПЪЛНИ] real profile links; null shows a placeholder label in the footer */
-  instagram: null as string | null,
-  threads: null as string | null,
+  /** profile links (lib/company.ts); null would show a placeholder label in the footer */
+  instagram: COMPANY.instagram as string | null,
+  threads: COMPANY.threads as string | null,
   /** opens Google Maps on Sofia; replace with the office pin when there is one */
   map: 'https://maps.google.com/?q=Sofia,Bulgaria',
 }
