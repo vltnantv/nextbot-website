@@ -716,6 +716,8 @@ html.nb-intro-js .v2-intro [data-logo-arrow] {
   padding: 22px 0;
 }
 .v2-row-name {
+  flex: 1;
+  min-width: 0;
   font-weight: 700;
   font-size: clamp(20px, 2.4vw, 36px);
   letter-spacing: -0.03em;
@@ -729,6 +731,23 @@ html.nb-intro-js .v2-intro [data-logo-arrow] {
   letter-spacing: 0;
   color: var(--v2-muted);
 }
+/* „(НАЙ-ИЗГОДЕН)“ next to the bundle: a small label like the section labels */
+.v2-row-tag {
+  margin-left: 12px;
+  vertical-align: middle;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--v2-fg);
+  white-space: nowrap;
+}
+@media (max-width: 599px) {
+  /* on a phone the label goes on its own line, so the long bundle name keeps room for the price */
+  .v2-row-tag {
+    display: block;
+    margin: 6px 0 0;
+  }
+}
 .v2-row-price {
   flex-shrink: 0;
   text-align: right;
@@ -738,6 +757,8 @@ html.nb-intro-js .v2-intro [data-logo-arrow] {
 }
 .v2-row-price small {
   display: block;
+  max-width: 20ch;
+  margin-left: auto;
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 0;

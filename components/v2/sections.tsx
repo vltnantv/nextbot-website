@@ -1,6 +1,6 @@
 // Homepage sections of redesign v2, in the order of REDESIGN-V2.md. Server components.
 import Link from 'next/link'
-import { CORE_EXTRA_SEAT, ECHO_ADDON, PLANS, PRO_FROM, eur } from '@/lib/prices'
+import { CORE_EXTRA_SEAT, DEV_FROM, ECHO_ADDON, PLANS, eur } from '@/lib/prices'
 import { PROJECTS } from '@/lib/v2/projects'
 import { DICT } from '@/lib/v2/dict'
 import { MEDIA, PRODUCT_NAMES, SITE, localePath, type Lang } from '@/lib/v2/site'
@@ -226,16 +226,24 @@ export function Marquee({ lang }: { lang: Lang }) {
 
 export function Pricing({ lang }: { lang: Lang }) {
   const t = DICT[lang].pricing
-  const rows: { name: string; sub?: string; price: string; priceSub?: string }[] = [
-    ...PLANS.map((p) => ({
-      name: lang === 'bg' ? p.name : p.nameEn,
+  const plan = (id: 'core' | 'bundle' | 'neo') => PLANS.find((p) => p.id === id)!
+  const planRow = (id: 'core' | 'bundle' | 'neo', sub?: string, setupNote = '') => {
+    const p = plan(id)
+    return {
+      // non-breaking space before „+“: the plus never starts a line on its own
+      name: (lang === 'bg' ? p.name : p.nameEn).replace(/ \+ /g, '\u00a0+ '),
+      sub,
       price: `${price(lang, p.monthly)}${t.perMonth}`,
-      priceSub: `+ ${price(lang, p.setup)} ${t.setup}`,
-    })),
-    { name: t.echoName, price: `+${price(lang, ECHO_ADDON)}${t.perMonth}` },
-    { name: t.seat, price: `+${price(lang, CORE_EXTRA_SEAT)}${t.perMonth}` },
-    { name: t.pro, price: `${t.from} ${price(lang, PRO_FROM)}${t.perMonth}` },
-    { name: t.dev, price: t.devPrice },
+      priceSub: `+ ${price(lang, p.setup)} ${t.setup}${setupNote}`,
+      best: p.popular,
+    }
+  }
+  const rows: { name: string; sub?: string; price: string; priceSub?: string; best?: boolean }[] = [
+    planRow('core', t.coreSeats(plan('core').seats!, price(lang, CORE_EXTRA_SEAT))),
+    planRow('neo'),
+    { name: t.echoName, sub: t.echoSub, price: `+${price(lang, ECHO_ADDON)}${t.perMonth}` },
+    planRow('bundle', t.bundleSeats(plan('bundle').seats!), t.onSite),
+    { name: t.dev, price: `${t.from} ${price(lang, DEV_FROM)}`, priceSub: t.devPrice },
   ]
   return (
     <section className="v2-section v2-wrap" id="ceni" aria-labelledby="ceni-title">
@@ -247,6 +255,7 @@ export function Pricing({ lang }: { lang: Lang }) {
           <li key={r.name}>
             <span className="v2-row-name">
               {r.name}
+              {r.best && <span className="v2-row-tag">{t.best}</span>}
               {r.sub && <small>{r.sub}</small>}
             </span>
             <span className="v2-row-price">

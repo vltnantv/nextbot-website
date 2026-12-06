@@ -1,7 +1,7 @@
 // All prices in ONE place (BRAND.md „Цени“). EUR, without VAT. Pages read from here - never hard-code a price.
 //
-// 25.10.2026: new model. Products are sold separately (Тефтер, Рецепция) or together (Тефтер + Рецепция, the usual choice);
-// Звезди is an add-on, included in the bundle. Development (sites, systems, apps) is quoted after a call.
+// 06.12.2026: Тефтер 89, Рецепция 149, Звезди +39 as an add-on; the bundle Тефтер + Рецепция + Звезди 199 (the best value).
+// Development (sites, systems, apps) starts at DEV_FROM, quoted after a free analysis.
 
 export type Plan = {
   id: 'core' | 'bundle' | 'neo'
@@ -32,21 +32,21 @@ export const PLANS: Plan[] = [
     name: 'Тефтер',
     nameEn: 'Tefter',
     forWhom: 'Имате екип и искате да виждате кой с кого говори и кой е забравен.',
-    monthly: 59,
-    yearlyMonthly: yearly(59),
-    setup: 190,
+    monthly: 89,
+    yearlyMonthly: yearly(89),
+    setup: 390,
     seats: 3,
     onSite: true,
     features: ['Клиенти, обаждания и сделки на едно място', 'Списък „обади се днес“ за всеки продавач', 'Табло на собственика', 'Внасяме старите ви таблици'],
   },
   {
     id: 'bundle',
-    name: 'Тефтер + Рецепция',
-    nameEn: 'Tefter + Retseptsia',
+    name: 'Тефтер + Рецепция + Звезди',
+    nameEn: 'Tefter + Retseptsia + Zvezdi',
     forWhom: 'Цялата верига: асистентът отговаря, системата помни, екипът знае на кого да звънне.',
-    monthly: 129,
-    yearlyMonthly: yearly(129),
-    setup: 390,
+    monthly: 199,
+    yearlyMonthly: yearly(199),
+    setup: 790,
     seats: 10,
     onSite: true,
     popular: true,
@@ -57,21 +57,23 @@ export const PLANS: Plan[] = [
     name: 'Рецепция',
     nameEn: 'Retseptsia',
     forWhom: 'Искате клиентите да получават отговор веднага, а вие – имената и телефоните им.',
-    monthly: 79,
-    yearlyMonthly: yearly(79),
-    setup: 290,
+    monthly: 149,
+    yearlyMonthly: yearly(149),
+    setup: 490,
     seats: null,
     features: ['Асистент в сайта + Viber или Messenger', 'Записва име, телефон и въпрос', 'Записва часове и огледи', 'Месечен отчет'],
   },
 ]
 
-/** Звезди as an add-on to Тефтер or Рецепция (included in Тефтер + Рецепция). */
-export const ECHO_ADDON = 29
+/** Звезди as an add-on to Тефтер or Рецепция (included in the bundle). */
+export const ECHO_ADDON = 39
 /** Each person in Тефтер above the plan's seats. */
-export const CORE_EXTRA_SEAT = 15
+export const CORE_EXTRA_SEAT = 19
 /** Про: several sites, voice assistant, links with the client's programs. Quoted after a call. */
 export const PRO_FROM = 299
 
+/** Custom development on the v2 site: „от 2 500 €, оферта след безплатен анализ“. */
+export const DEV_FROM = 2500
 /** Development (sites, shops, systems, apps): quoted after a 15-minute call, written offer within DEV_OFFER_DAYS. */
 export const DEV_OFFER_DAYS = 2
 /** kept for /studio: the smallest custom job */
