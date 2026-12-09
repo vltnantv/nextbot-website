@@ -86,7 +86,7 @@ const bg = {
     perMonth: '/мес.',
     from: 'от',
     addon: 'добавка',
-    demo: 'ВИЖТЕ ДЕМО НА ЖИВО',
+    demo: 'ПОИСКАЙТЕ ДЕМО',
   },
   projects: {
     title: 'ПРОЕКТИ',
@@ -157,6 +157,7 @@ const bg = {
     legal: [
       { label: 'Поверителност', href: '/poveritelnost' },
       { label: 'Общи условия', href: '/usloviya' },
+      { label: 'Бисквитки', href: '/biskvitki' },
     ],
   },
   sound: 'звук',
@@ -248,7 +249,7 @@ const en: Dict = {
     perMonth: '/mo',
     from: 'from',
     addon: 'add-on',
-    demo: 'SEE THE LIVE DEMO',
+    demo: 'REQUEST A DEMO',
   },
   projects: {
     title: 'PROJECTS',
@@ -317,8 +318,9 @@ const en: Dict = {
     phone: 'PHONE',
     socialTodo: '[LINK]',
     legal: [
-      { label: 'Privacy (BG)', href: '/poveritelnost' },
-      { label: 'Terms (BG)', href: '/usloviya' },
+      { label: 'Privacy', href: '/poveritelnost' },
+      { label: 'Terms', href: '/usloviya' },
+      { label: 'Cookies', href: '/biskvitki' },
     ],
   },
   sound: 'sound',

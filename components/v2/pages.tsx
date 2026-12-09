@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { DICT } from '@/lib/v2/dict'
+import { LEGAL, LEGAL_UI, type LegalKey } from '@/lib/v2/legal'
 import { PROJECTS, projectBySlug } from '@/lib/v2/projects'
 import { localePath, type Lang } from '@/lib/v2/site'
 import { V2Page } from './Page'
@@ -94,6 +95,48 @@ export function ProjectPage({ lang, slug }: { lang: Lang; slug: string }) {
         )}
       </section>
       <Contact lang={lang} />
+    </V2Page>
+  )
+}
+
+export function LegalPage({ lang, doc }: { lang: Lang; doc: LegalKey }) {
+  const d = LEGAL[lang][doc]
+  const ui = LEGAL_UI[lang]
+  return (
+    <V2Page lang={lang}>
+      <section className="v2-wrap v2-page-head">
+        <h1 className="v2-h2" data-anim="lines">
+          {d.title}
+        </h1>
+        <p className="v2-label" style={{ marginTop: 16 }}>
+          {ui.updated}
+        </p>
+        {ui.translation && <p className="v2-label">{ui.translation}</p>}
+      </section>
+      <section className="v2-wrap v2-section">
+        <ul className="v2-pss v2-legal">
+          {d.sections.map((s) => (
+            <li key={s.h}>
+              <h2 className="v2-label" style={{ margin: 0 }}>
+                {s.h}
+              </h2>
+              <div>
+                {s.body.map((b, i) =>
+                  typeof b === 'string' ? (
+                    <p key={i}>{b}</p>
+                  ) : (
+                    <ul key={i}>
+                      {b.list.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  ),
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
     </V2Page>
   )
 }

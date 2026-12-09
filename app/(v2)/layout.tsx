@@ -1,11 +1,12 @@
 import type { Viewport } from 'next'
-import { Inter_Tight } from 'next/font/google'
+import localFont from 'next/font/local'
 import './v2.css'
 
 // Redesign v2 (REDESIGN-V2.md): black page, Inter Tight (has Cyrillic), heavy and tight headings.
-const interTight = Inter_Tight({
-  subsets: ['latin', 'cyrillic'],
-  weight: ['500', '600', '700', '800', '900'],
+// Local file (app/fonts), so the build never depends on Google Fonts being reachable.
+const interTight = localFont({
+  src: '../fonts/InterTight-500-900.woff2',
+  weight: '500 900',
   variable: '--font-inter-tight',
   display: 'swap',
 })

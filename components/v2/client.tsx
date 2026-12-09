@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { DICT } from '@/lib/v2/dict'
-import { PRODUCT_NAMES, SITE, type Lang } from '@/lib/v2/site'
+import { PRODUCT_NAMES, SITE, localePath, type Lang } from '@/lib/v2/site'
 
 /** ПРОБЛЕМИ: six rows; a click opens the solution and the product. (+) turns into (—). */
 export function Problems({ lang }: { lang: Lang }) {
@@ -103,7 +103,7 @@ export function ContactForm({ lang }: { lang: Lang }) {
       <label className="v2-consent">
         <input type="checkbox" name="consent" required />
         <span>
-          {t.consent} <a href="/poveritelnost">{t.privacy}</a>
+          {t.consent} <a href={localePath(lang, '/poveritelnost')}>{t.privacy}</a>
         </span>
       </label>
       <div>

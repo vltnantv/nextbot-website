@@ -1,6 +1,6 @@
 import { COMPANY } from "@/lib/company";
 import type { Metadata, Viewport } from "next";
-import { Geologica, Onest } from "next/font/google";
+import localFont from "next/font/local";
 import { Toaster } from "@/components/ui/sonner";
 import { ScrollObserver } from "@/components/ScrollObserver";
 import { HydrationMark } from "@/components/motion/HydrationMark";
@@ -8,10 +8,11 @@ import "@/styles/tokens.css";
 import "./globals.css";
 import { OG_IMAGES } from "@/lib/seo";
 
-// BRAND.md: Geologica 600 for headings, Onest 400/500 for text, Cyrillic subset.
-const geologica = Geologica({
-  subsets: ["cyrillic", "latin"],
-  weight: ["500", "600"], // 500: industries strip in the homepage mockup
+// BRAND.md: Geologica 600 for headings, Onest 400/500 for text. Local files (app/fonts), so the build
+// never depends on Google Fonts being reachable.
+const geologica = localFont({
+  src: "./fonts/Geologica-500-600.woff2",
+  weight: "500 600", // 500: industries strip in the homepage mockup
   variable: "--font-geologica",
   display: "swap",
   // Next has no fallback metrics for Geologica; use a plain system fallback instead of a warning
@@ -19,9 +20,9 @@ const geologica = Geologica({
   fallback: ["system-ui", "sans-serif"],
 });
 
-const onest = Onest({
-  subsets: ["cyrillic", "latin"],
-  weight: ["400", "500"],
+const onest = localFont({
+  src: "./fonts/Onest-400-500.woff2",
+  weight: "400 500",
   variable: "--font-onest",
   display: "swap",
 });

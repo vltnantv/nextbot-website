@@ -135,7 +135,7 @@ export function Products({ lang }: { lang: Lang }) {
         ))}
       </ul>
       <div className="v2-center">
-        <a href={SITE.demo} className="v2-btn" hrefLang="bg">
+        <a href="#kontakt" className="v2-btn">
           {t.demo}
         </a>
       </div>
@@ -374,7 +374,7 @@ export function Footer({ lang }: { lang: Lang }) {
             </li>
             {t.legal.map((l) => (
               <li key={l.href}>
-                <a href={l.href}>{l.label}</a>
+                <a href={localePath(lang, l.href)}>{l.label}</a>
               </li>
             ))}
           </ul>

@@ -949,6 +949,36 @@ html.nb-intro-js .v2-intro [data-logo-arrow] {
   line-height: 1.2;
 }
 
+/* legal pages: plain reading text in the right column, not the big project text */
+.v2-legal > li > div > p,
+.v2-legal > li > div li {
+  font-size: clamp(17px, 1.3vw, 19px);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.55;
+  max-width: 68ch;
+}
+.v2-legal > li > div > p + p,
+.v2-legal > li > div > ul + p,
+.v2-legal > li > div > p + ul {
+  margin-top: 14px;
+}
+.v2-legal > li > div > ul {
+  list-style: disc;
+  margin: 0;
+  padding-left: 1.2em;
+}
+/* nested list items must not take the row style of .v2-pss li */
+.v2-legal > li > div li {
+  display: list-item;
+  list-style: disc;
+  border: 0;
+  padding: 0;
+}
+.v2-legal > li > div li + li {
+  margin-top: 6px;
+}
+
 .v2-sr {
   position: absolute;
   width: 1px;

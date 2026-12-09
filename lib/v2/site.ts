@@ -15,8 +15,6 @@ export const switchPath = (lang: Lang, pathname: string) => {
 export const SITE = {
   /** „Вход“ always leads to the client app */
   login: 'https://app.nextbot.me/vhod',
-  /** „Вижте демо на живо“ */
-  demo: '/demo',
   email: COMPANY.email,
   phone: COMPANY.phone,
   /** profile links (lib/company.ts); null would show a placeholder label in the footer */

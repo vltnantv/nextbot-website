@@ -13,13 +13,20 @@ export const OG_IMAGES = {
 } as const
 export const OG_IMAGE = OG_IMAGES.bg
 
-/** Public pages that go into sitemap.xml (no /vatreshno, no legal pages while they are „В подготовка“). */
+/** Public pages that go into sitemap.xml (no /vatreshno). */
 export const PUBLIC_PAGES = [
   '/',
   // redesign v2: EN at the root, BG under /bg (project pages are added in app/sitemap.ts)
   '/bg',
   '/proekti',
   '/bg/proekti',
+  // legal pages (app/(v2), EN and BG)
+  '/poveritelnost',
+  '/bg/poveritelnost',
+  '/usloviya',
+  '/bg/usloviya',
+  '/biskvitki',
+  '/bg/biskvitki',
 ] as const
 
 /**

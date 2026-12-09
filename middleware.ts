@@ -6,7 +6,7 @@ import { NextRequest, NextResponse } from 'next/server'
 // /core is the public product page and is not matched.
 //
 // Redesign v2: EN at /, BG at /bg. A visitor who has not chosen a language yet (no nb-lang cookie) and whose
-// browser prefers Bulgarian, or who comes from Bulgaria, is sent from / and /proekti… to the /bg version.
+// browser prefers Bulgarian, or who comes from Bulgaria, is sent from /, /proekti… and the legal pages to the /bg version.
 // The EN/БГ switch sets the cookie, so the choice sticks. Search bots get no redirect (hreflang does that job).
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl
@@ -29,5 +29,5 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/', '/proekti', '/proekti/:path*', '/vatreshno', '/vatreshno/:path*', '/api/vatreshno', '/api/vatreshno/:path*'],
+  matcher: ['/', '/proekti', '/proekti/:path*', '/poveritelnost', '/usloviya', '/biskvitki', '/vatreshno', '/vatreshno/:path*', '/api/vatreshno', '/api/vatreshno/:path*'],
 }
