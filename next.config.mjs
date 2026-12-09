@@ -33,8 +33,8 @@ const nextConfig = {
     const outdated = ["/documentation", "/api-docs", "/learn-more", "/demo-live"];
     // Old addresses that now have a Bulgarian page (permanent: these are the final addresses).
     const moved = [
-      ["/about", "/za-nas"],
-      ["/book-demo", "/razgovor"],
+      ["/about", "/bg"],
+      ["/book-demo", "/bg#kontakt"],
       ["/privacy", "/poveritelnost"],
       ["/gdpr", "/poveritelnost"],
       ["/legal", "/poveritelnost"],
@@ -47,6 +47,16 @@ const nextConfig = {
         { source: `${source}/:path*`, destination: "/", permanent: false },
       ]),
       ...moved.map(([source, destination]) => ({ source, destination, permanent: true })),
+      // Old marketing pages (app/(marketing)) now live as sections of the new BG site (308).
+      // Only /poveritelnost, /usloviya and /biskvitki stay as their own pages.
+      ...[
+        ["/ceni", "/bg#ceni"],
+        ...["/core", "/neo", "/echo", "/aria", "/izrabotka-na-sait"].map((s) => [s, "/bg#produkti"]),
+        ...["/studio", "/razrabotka", "/razgovor", "/demo"].map((s) => [s, "/bg#kontakt"]),
+        ["/za", "/bg"],
+        ["/za/:path*", "/bg"],
+        ["/za-nas", "/bg"],
+      ].map(([source, destination]) => ({ source, destination, permanent: true })),
       // project pages renamed to the brand names (EN and BG)
       ...[
         ["sistema-za-prodazhbi-avtokashta", "7-cars"],

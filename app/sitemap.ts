@@ -11,6 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${SITE_URL}${path === '/' ? '' : path}`,
     lastModified: now,
     changeFrequency: 'monthly',
-    priority: path === '/' || path === '/bg' ? 1 : path === '/razgovor' || path === '/ceni' ? 0.8 : 0.7,
+    priority: path === '/' || path === '/bg' ? 1 : 0.7,
   }))
 }

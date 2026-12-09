@@ -16,21 +16,6 @@ export const OG_IMAGE = OG_IMAGES.bg
 /** Public pages that go into sitemap.xml (no /vatreshno, no legal pages while they are „В подготовка“). */
 export const PUBLIC_PAGES = [
   '/',
-  '/neo',
-  '/core',
-  '/echo',
-  '/aria',
-  '/izrabotka-na-sait',
-  '/studio',
-  '/razrabotka',
-  '/za/avtokashti',
-  '/za/kliniki',
-  '/za/imoti',
-  '/za/hoteli',
-  '/ceni',
-  '/demo',
-  '/za-nas',
-  '/razgovor',
   // redesign v2: EN at the root, BG under /bg (project pages are added in app/sitemap.ts)
   '/bg',
   '/proekti',
