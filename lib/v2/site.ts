@@ -13,7 +13,7 @@ export const switchPath = (lang: Lang, pathname: string) => {
 }
 
 export const SITE = {
-  /** „Вход“ always leads to the client app */
+  /** „Вход“ to the client app. Hidden from the menu for now; put it back in components/v2/Nav.tsx */
   login: 'https://app.nextbot.me/vhod',
   email: COMPANY.email,
   phone: COMPANY.phone,

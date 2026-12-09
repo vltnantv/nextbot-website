@@ -8,7 +8,7 @@ import { SITE, localePath, switchPath, type Lang } from '@/lib/v2/site'
 import { Logo } from './Logo'
 
 // Sticky bar: white square menu button (two lines, a cross when open) left, the logo centre, contact button right.
-// The menu holds Решения, Продукти, Проекти, Цени, Вход and the EN/БГ switch.
+// The menu holds Решения, Продукти, Проекти, Цени and the EN/БГ switch. „Вход“ is hidden for now (SITE.login).
 export function Nav({ lang }: { lang: Lang }) {
   const t = DICT[lang].nav
   const [open, setOpen] = useState(false)
@@ -69,12 +69,6 @@ export function Nav({ lang }: { lang: Lang }) {
               </a>
             </li>
           ))}
-          <li>
-            <a href={SITE.login} tabIndex={open ? 0 : -1}>
-              <span>{t.login}</span>
-              <span className="v2-label">(↗)</span>
-            </a>
-          </li>
         </ul>
         <div className="v2-menu-foot">
           <span className="v2-lang" aria-label={t.language}>
