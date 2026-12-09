@@ -92,10 +92,10 @@ const bg: Record<LegalKey, LegalDoc> = {
             list: [
               'Resend (Resend, Inc., САЩ): изпраща запитването от формата като имейл до нас;',
               'Vercel (Vercel Inc., САЩ): хостинг на сайта. Пази технически записи на заявките (IP адрес, браузър, час) по своите правила;',
-              'доставчикът на нашата пощенска кутия, в която пристига имейлът със запитването.',
+              'Google (Google Workspace, Google Ireland Ltd.): пощенската кутия info@nextbot.me, в която пристига запитването.',
             ],
           },
-          'Resend и Vercel може да обработват данни извън ЕС. Това става по стандартните договорни клаузи на Европейската комисия или по Рамката за защита на данните ЕС–САЩ.',
+          'Resend, Vercel и Google може да обработват данни извън ЕС. Това става по стандартните договорни клаузи на Европейската комисия или по Рамката за защита на данните ЕС–САЩ.',
         ],
       },
       {
@@ -302,10 +302,10 @@ const en: Record<LegalKey, LegalDoc> = {
             list: [
               'Resend (Resend, Inc., USA): sends the enquiry from the form to us by email;',
               'Vercel (Vercel Inc., USA): hosts the site. It keeps technical request logs (IP address, browser, time) under its own policy;',
-              'the provider of our mailbox, where the enquiry email arrives.',
+              'Google (Google Workspace, Google Ireland Ltd.): the info@nextbot.me mailbox, where the enquiry arrives.',
             ],
           },
-          'Resend and Vercel may process data outside the EU. This is done under the European Commission’s standard contractual clauses or the EU–US Data Privacy Framework.',
+          'Resend, Vercel and Google may process data outside the EU. This is done under the European Commission’s standard contractual clauses or the EU–US Data Privacy Framework.',
         ],
       },
       {
